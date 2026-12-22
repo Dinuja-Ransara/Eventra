@@ -9,7 +9,7 @@
         href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎉</text></svg>">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/pages.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
     <style>
         body,
@@ -81,6 +81,8 @@
             border-color: #58a6ff;
         }
     </style>
+    <script src="js/safe.js"></script>
+  <link rel="stylesheet" href="css/eventara-theme.css">
 </head>
 
 <body>
@@ -113,15 +115,12 @@
             }
 
             try {
-                const res = await fetch('/api/events');
-                const events = await res.json();
-                currentEvent = events.find(e => e.id == eventId);
-
-                if (!currentEvent) {
+                const res = await fetch(`/api/events/${encodeURIComponent(eventId)}`);
+                if (!res.ok) {
                     document.getElementById("loading-state").innerText = "Event not found or has been removed.";
                     return;
                 }
-
+                currentEvent = await res.json();
                 renderEventDetails(currentEvent);
             } catch (err) {
                 console.error(err);
@@ -134,16 +133,16 @@
             const contentDiv = document.getElementById("event-content");
             contentDiv.style.display = "block";
 
-            const imgSrc = ev.imagePath ? `sources/${ev.imagePath}` : 'aluth-kalawak-poster.jpg';
+            const imgSrc = resolveEventImg(ev.imagePath);
             const description = ev.description || "No description provided for this event.";
 
             // Parse Ticket Tiers (e.g., "General: LKR 2000 | VIP: LKR 5000")
             const rawTickets = ev.ticketInfo || "General: LKR 2000";
             const tiers = rawTickets.split("|").map(t => t.trim());
-            let tierOptions = tiers.map(t => `<option value="${t}">${t}</option>`).join('');
+            let tierOptions = tiers.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
 
             contentDiv.innerHTML = `
-        <div class="event-banner" style="background-image: url('${imgSrc}');">
+        <div class="event-banner" style="background-image: url('${esc(imgSrc)}'), url('aluth-kalawak-poster.jpg');">
           <div class="event-banner-overlay"></div>
         </div>
 
@@ -151,17 +150,17 @@
           <!-- Left: Event Info -->
           <div>
             <span style="font-size: 12px; background: rgba(56,189,248,0.1); color: #38bdf8; padding: 4px 10px; border-radius: 12px; font-weight: 700; text-transform: uppercase;">
-              ${ev.category || 'Event'}
+              ${esc(ev.category || 'Event')}
             </span>
-            <h1 style="font-size: 42px; margin: 12px 0; color: #fff;">${ev.title}</h1>
+            <h1 style="font-size: 42px; margin: 12px 0; color: #fff;">${esc(ev.title)}</h1>
             
             <div style="display: flex; gap: 20px; color: #8b949e; margin-bottom: 30px; font-size: 15px;">
-              <div style="display: flex; align-items: center; gap: 6px;"><i data-lucide="calendar" style="width:18px;"></i> ${ev.eventDate || 'TBA'}</div>
-              <div style="display: flex; align-items: center; gap: 6px;"><i data-lucide="map-pin" style="width:18px;"></i> ${ev.venue || 'TBA'}</div>
+              <div style="display: flex; align-items: center; gap: 6px;"><i data-lucide="calendar" style="width:18px;"></i> ${esc(ev.eventDate || 'TBA')}</div>
+              <div style="display: flex; align-items: center; gap: 6px;"><i data-lucide="map-pin" style="width:18px;"></i> ${esc(ev.venue || 'TBA')}</div>
             </div>
 
             <h3 style="color: #fff; margin-bottom: 12px;">About this event</h3>
-            <p style="color: #c9d1d9; line-height: 1.6; font-size: 15px; white-space: pre-wrap;">${description}</p>
+            <p style="color: #c9d1d9; line-height: 1.6; font-size: 15px; white-space: pre-wrap;">${esc(description)}</p>
           </div>
 
           <!-- Right: Checkout Card -->
@@ -188,43 +187,40 @@
             lucide.createIcons();
         }
 
-        function processMockCheckout() {
-            // 1. Require user to be logged in
-            const isLoggedIn = sessionStorage.getItem("isLoggedIn");
-            if (isLoggedIn !== "true") {
-                alert("Please log in to purchase tickets.");
-                window.location.href = "login.html";
-                return;
-            }
-
+        async function processMockCheckout() {
             const tier = document.getElementById("selected-tier").value;
-            const qty = parseInt(document.getElementById("ticket-qty").value);
+            const rawQty = document.getElementById("ticket-qty").value;
+            const qty = parseInt(rawQty, 10);
 
-            if (qty < 1) {
-                alert("Please select at least 1 ticket.");
+            if (!Number.isInteger(Number(rawQty)) || !(qty >= 1 && qty <= 10)) {
+                alert("Please select 1 to 10 tickets.");
                 return;
             }
 
-            // 2. Generate tickets and save to sessionStorage
-            const existingBookings = JSON.parse(sessionStorage.getItem("userBookings") || "[]");
-
-            for (let i = 0; i < qty; i++) {
-                const ticketCode = 'EVT-' + Math.floor(1000 + Math.random() * 9000) + '-LK';
-                existingBookings.push({
-                    eventId: currentEvent.id,
-                    eventTitle: currentEvent.title,
-                    date: currentEvent.eventDate,
-                    venue: currentEvent.venue,
-                    tier: tier,
-                    code: ticketCode
+            try {
+                const res = await fetch('/api/tickets', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ eventId: currentEvent.id, tier, qty })
                 });
+
+                if (res.status === 401) {
+                    alert("Please log in to purchase tickets.");
+                    window.location.href = "login.html";
+                    return;
+                }
+                if (!res.ok) {
+                    const errText = await res.text();
+                    alert("Could not complete booking: " + (errText || "Please try again."));
+                    return;
+                }
+
+                alert(`Payment Successful!\n\nYou have secured ${qty} ticket(s) for ${currentEvent.title}.\nYour passes and QR codes have been saved to your account.`);
+                window.location.href = "user-profile.html";
+            } catch (err) {
+                console.error("Ticket checkout error:", err);
+                alert("Could not connect to the server to complete your booking.");
             }
-
-            sessionStorage.setItem("userBookings", JSON.stringify(existingBookings));
-
-            // 3. Mock success alert and redirect to dashboard
-            alert(`Payment Successful!\n\nYou have secured ${qty} ticket(s) for ${currentEvent.title}.\nYour passes and QR codes have been added to your profile.`);
-            window.location.href = "user-profile.html";
         }
     </script>
 </body>

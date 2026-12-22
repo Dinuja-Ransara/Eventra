@@ -8,7 +8,7 @@
   <meta name="description" content="Log in to manage your tickets and events on Eventara.">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎉</text></svg>">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
   <style>
     * {
@@ -212,6 +212,8 @@
       color: #8b949e;
     }
   </style>
+    <script src="js/safe.js"></script>
+  <link rel="stylesheet" href="css/eventara-theme.css">
 </head>
 
 <body class="auth-body">
@@ -295,7 +297,7 @@
         authForm.addEventListener("submit", async (e) => {
           e.preventDefault();
           const btn = document.getElementById("submit-btn");
-          const emailInput = document.querySelector('input[type="email"]').value;
+          const emailInput = document.querySelector('input[type="email"]').value.trim().toLowerCase();
           const passwordInput = document.querySelector('input[type="password"]').value;
 
           btn.innerHTML = 'Authenticating...';
@@ -322,7 +324,7 @@
               sessionStorage.setItem("userName", data.name || "User");
 
               // Smart routing based on role or fallback to home
-              if (data.role === "ADMIN") {
+              if (data.role === "SUPER_ADMIN") {
                 window.location.href = "admin-events.html";
               } else if (data.role === "ORGANIZER") {
                 window.location.href = "dashboard.html";

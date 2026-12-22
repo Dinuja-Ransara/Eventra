@@ -52,7 +52,7 @@ function renderFeaturedBento(events) {
 
   featured.forEach((event, index) => {
     const card = document.createElement("div");
-    const bgImage = event.imageUrl || "sources/aluth kalawak.jpg";
+    const bgImage = (event.imagePath ? `sources/${event.imagePath}` : "aluth-kalawak-poster.jpg");
 
     card.style.cssText = `
       background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(10,10,15,0.9)), url('${bgImage}');
@@ -102,7 +102,7 @@ function renderLiveTrending(events) {
       cursor: pointer;
     `;
 
-    const bgImage = event.imageUrl || "sources/aluth kalawak.jpg";
+    const bgImage = (event.imagePath ? `sources/${event.imagePath}` : "aluth-kalawak-poster.jpg");
 
     card.innerHTML = `
       <div style="background-image: url('${bgImage}'); background-size: cover; background-position: center; height: 130px;"></div>
@@ -156,7 +156,7 @@ function renderAllEventsGrid(events) {
       card.style.borderColor = "rgba(48, 54, 61, 0.8)";
     });
 
-    const bgImage = event.imageUrl || "sources/aluth kalawak.jpg";
+    const bgImage = (event.imagePath ? `sources/${event.imagePath}` : "aluth-kalawak-poster.jpg");
 
     card.innerHTML = `
       <div style="position: relative; height: 180px; background-image: url('${bgImage}'); background-size: cover; background-position: center;">
@@ -169,7 +169,7 @@ function renderAllEventsGrid(events) {
         <div style="font-size: 13px; color: #8b949e; margin-bottom: 6px;">📅 ${event.eventDate} • 📍 ${event.venue}</div>
         <div style="background: rgba(13, 17, 23, 0.5); border-radius: 8px; padding: 8px 12px; margin: 12px 0; font-size: 12px; color: #c9d1d9; border: 1px solid #30363d;">
           <strong style="color: var(--pink); font-size: 10px; text-transform: uppercase; display: block; margin-bottom: 2px;">Tickets</strong>
-          ${event.ticketPrice}
+          ${(event.ticketInfo || "General: LKR 2,000")}
         </div>
         <button class="btn btn-primary btn-sm" style="width: 100%; justify-content: center; border-radius: 8px;">Get Tickets</button>
       </div>

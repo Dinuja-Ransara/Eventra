@@ -1,0 +1,13 @@
+:root{--bg:#f4f5f4;--olive:#a6ee3c;--on:#10210a;--g1:#5cc425;--g2:#04483a;--blue:#1f7a45;--blue-dark:#0b4d32}
+body,html{background:var(--bg)}
+.main{gap:20px}.greet h1{font-weight:500;font-size:34px}
+.card,.kpi-card{border-radius:22px;border:0;box-shadow:0 2px 14px #1018200a}
+.rail{border:0;border-radius:24px;margin:10px 0 10px 10px;height:calc(100vh - 20px)!important;height:calc(100dvh - 20px)!important;top:10px!important;box-shadow:0 2px 14px #1018200f}
+.rail .rail-btn{border-radius:999px}
+.rail .rail-btn.active{background:#161616;color:#fff;box-shadow:none}
+.btn-black{background:var(--olive);color:var(--on)}.btn-black .crown{color:var(--on)}
+.search-pill{border:0}
+.kpi-card.blue,.kpi-card.hi{background:linear-gradient(170deg,var(--g1),var(--g2));color:#fff}
+.kpi-card{transition:transform .2s}.kpi-card:hover{transform:translateY(-3px)}
+.kpi-card strong{font-weight:500;font-size:30px;margin-top:18px}
+table.data th{text-transform:none;letter-spacing:0;background:var(--bg);font-weight:500;font-size:12px}

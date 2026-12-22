@@ -9,7 +9,7 @@
     href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎉</text></svg>">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pages.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
   <style>
     body,
@@ -126,6 +126,8 @@
       object-fit: cover;
     }
   </style>
+    <script src="js/safe.js"></script>
+  <link rel="stylesheet" href="css/eventara-theme.css">
 </head>
 
 <body>
@@ -179,11 +181,12 @@
                   <option value="Art">Art</option>
                   <option value="Business">Business</option>
                   <option value="Sports">Sports</option>
+<option value="Wedding">Wedding</option>
                 </select>
               </div>
               <div class="form-group">
                 <label>Event Date</label>
-                <input type="text" id="event-date" class="form-input" placeholder="e.g., 2026-10-12"
+                <input type="date" id="event-date" class="form-input" placeholder="e.g., 2026-10-12"
                   oninput="updatePreview()" required>
               </div>
             </div>
@@ -345,7 +348,7 @@
       submitBtn.disabled = true;
 
       const fileInput = document.getElementById("event-image-input");
-      let imagePath = "aluth-kalawak-poster.jpg"; // fallback default
+      let imagePath = ""; // empty uses root aluth-kalawak-poster.jpg fallback
 
       // 1. Upload Image First if selected
       if (fileInput && fileInput.files.length > 0) {

@@ -125,7 +125,7 @@ const EVENTS = [
     title: "Colombo Street Food Carnival",
     category: "food",
     grad: "grad-food",
-    image: "sources/colombo strrt food.png",
+    image: "sources/colombo street food.png",
     date: "2026-06-14",
     time: "4:00 PM",
     venue: "Galle Face Green",

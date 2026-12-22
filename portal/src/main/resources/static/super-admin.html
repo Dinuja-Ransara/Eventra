@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eventara — Super Admin Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sidebar: #08090a;
+    --sidebar-card: rgba(255, 255, 255, 0.06);
+    --sidebar-border: rgba(255, 255, 255, 0.12);
+    --bg: #040405;
+    --surface: rgba(16, 19, 17, 0.88);
+    --surface-soft: rgba(28, 33, 30, 0.72);
+    --ink: #f5f7f5;
+    --muted: rgba(245, 247, 245, 0.66);
+    --line: rgba(255, 255, 255, 0.12);
+    --accent: #d8ff2e;
+    --accent-dark: #b8e600;
+    --accent-soft: rgba(216, 255, 46, 0.16);
+    --green: #34d399;
+    --green-soft: rgba(52, 211, 153, 0.16);
+    --red: #fb7185;
+    --red-soft: rgba(251, 113, 133, 0.16);
+    --sky: #86efac;
+    --sky-soft: rgba(134, 239, 172, 0.14);
+    --shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+    --radius: 18px;
+  }
+  body.dark {
+    --bg: #070b14;
+    --surface: #0f172a;
+    --surface-soft: #162036;
+    --ink: #f8fafc;
+    --muted: #94a3b8;
+    --line: rgba(148, 163, 184, 0.18);
+    --accent-soft: rgba(245, 158, 11, 0.18);
+    --green-soft: rgba(16, 185, 129, 0.18);
+    --red-soft: rgba(244, 63, 94, 0.18);
+    --sky-soft: rgba(56, 189, 248, 0.18);
+    --shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; font-family: 'Inter', system-ui, -apple-system, sans-serif; background: radial-gradient(ellipse 60% 45% at 20% 0%, rgba(96, 107, 99, 0.28) 0%, transparent 65%), radial-gradient(ellipse 45% 35% at 90% 10%, rgba(216, 255, 46, 0.08) 0%, transparent 60%), var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  a { color: inherit; text-decoration: none; }
+
+  .app { display: grid; grid-template-columns: 268px minmax(0, 1fr); min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky; top: 0; height: 100vh;
+    background:
+      radial-gradient(ellipse 90% 45% at 20% 0%, rgba(245, 158, 11, 0.16) 0%, transparent 65%),
+      radial-gradient(ellipse 80% 40% at 90% 100%, rgba(56, 189, 248, 0.12) 0%, transparent 65%),
+      var(--sidebar);
+    color: #f8fafc;
+    padding: 24px 18px;
+    display: flex; flex-direction: column; gap: 22px;
+    border-right: 1px solid var(--sidebar-border);
+    z-index: 40;
+  }
+  .brand {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4px 8px 16px; border-bottom: 1px solid var(--sidebar-border);
+  }
+  .brand-word { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 25px; letter-spacing: 0.08em; color: #fffdf9; }
+  .brand-sub { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #fbbf24; margin-top: 2px; }
+  .nav-group-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #64748b; padding: 0 10px; margin-bottom: 6px; }
+  .nav-list { display: flex; flex-direction: column; gap: 4px; }
+  .nav-item {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    padding: 11px 12px; border-radius: 12px;
+    color: #cbd5e1; font-size: 13.5px; font-weight: 600;
+    transition: all .2s ease; text-align: left;
+  }
+  .nav-item-left { display: flex; align-items: center; gap: 11px; }
+  .nav-icon { width: 20px; text-align: center; font-size: 15px; opacity: 0.9; }
+  .nav-item:hover { background: rgba(255, 255, 255, 0.07); color: #ffffff; }
+  .nav-item.active {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
+    color: #fffdf9; border: 1px solid rgba(251, 191, 36, 0.34);
+  }
+  .nav-badge {
+    min-width: 22px; height: 20px; padding: 0 6px;
+    border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: #d8ff2e; color: #08090a;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 14px; border-radius: 16px;
+    background: var(--sidebar-card); border: 1px solid var(--sidebar-border);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .admin-profile { display: flex; align-items: center; gap: 10px; }
+  .admin-avatar {
+    width: 36px; height: 36px; border-radius: 11px;
+    background: linear-gradient(135deg, #d8ff2e 0%, #fb7185 100%);
+    color: #08090a; font-weight: 800; font-size: 13px;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .admin-name { font-size: 13px; font-weight: 700; color: #fffdf9; }
+  .admin-role { font-size: 11px; color: #94a3b8; }
+  .side-link {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 600;
+    background: rgba(255, 255, 255, 0.08); color: #e2e8f0;
+    transition: background .2s ease;
+  }
+  .side-link:hover { background: rgba(255, 255, 255, 0.16); }
+
+  /* Main Area */
+  .main { display: flex; flex-direction: column; min-width: 0; }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    height: 70px; padding: 0 28px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .menu-toggle {
+    display: none; width: 38px; height: 38px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface); font-size: 18px;
+  }
+  .page-title { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 26px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mode-pill {
+    padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    background: var(--accent-soft); color: var(--accent-dark);
+    white-space: nowrap;
+  }
+  .mode-pill.live { background: var(--green-soft); color: var(--green); }
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+  .top-search {
+    width: 240px; padding: 9px 14px; border-radius: 11px;
+    border: 1px solid var(--line); background: var(--surface-soft);
+    font-size: 13px; outline: none; transition: border-color .2s ease;
+  }
+  .top-search:focus { border-color: var(--accent); }
+  .icon-btn {
+    height: 38px; padding: 0 12px; border-radius: 11px;
+    border: 1px solid var(--line); background: var(--surface);
+    font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+    transition: all .2s ease;
+  }
+  .icon-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+  .btn-primary {
+    height: 38px; padding: 0 16px; border-radius: 11px;
+    background: var(--ink); color: var(--surface);
+    font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  body.dark .btn-primary { background: #d8ff2e; color: #08090a; }
+  .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+
+  .content { padding: 26px 28px 48px; max-width: 1440px; width: 100%; margin: 0 auto; }
+  .tab-panel { display: none; flex-direction: column; gap: 22px; }
+  .tab-panel.active { display: flex; }
+
+  /* KPI Cards */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .kpi-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 8px;
+    transition: transform .22s ease, border-color .22s ease;
+  }
+  .kpi-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .kpi-top { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .kpi-icon { width: 32px; height: 32px; border-radius: 10px; background: var(--accent-soft); color: var(--accent-dark); display: grid; place-items: center; font-size: 15px; }
+  .kpi-val { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 36px; line-height: 1.05; color: var(--ink); }
+  .kpi-trend { font-size: 12px; font-weight: 600; color: var(--green); }
+  .kpi-trend.warn { color: var(--accent-dark); }
+
+  /* Cards & Grids */
+  .grid-2 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; align-items: start; }
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px; box-shadow: var(--shadow);
+  }
+  .panel-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: 18px;
+  }
+  .panel-title { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 22px; font-weight: 400; }
+  .panel-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--line); }
+  .seg button { padding: 5px 11px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--muted); }
+  .seg button.active { background: var(--surface); color: var(--ink); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+
+  /* Toolbar / Filters */
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fpill {
+    padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--line); background: var(--surface-soft); color: var(--muted);
+    transition: all .2s ease;
+  }
+  .fpill:hover { border-color: var(--ink); color: var(--ink); }
+  .fpill.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  body.dark .fpill.active { background: #d8ff2e; color: #08090a; border-color: #d8ff2e; }
+
+  .bulk-bar {
+    display: none; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 14px; border-radius: 12px; margin-bottom: 14px;
+    background: var(--accent-soft); border: 1px solid rgba(245, 158, 11, 0.4);
+    font-size: 13px; font-weight: 600; color: var(--ink);
+  }
+  .bulk-bar.show { display: flex; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    text-align: left; padding: 11px 12px; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    border-bottom: 1px solid var(--line); white-space: nowrap;
+  }
+  td { padding: 13px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface-soft); }
+  .ev-cell { display: flex; align-items: center; gap: 11px; min-width: 210px; }
+  .ev-thumb {
+    width: 48px; height: 34px; border-radius: 8px;
+    background: linear-gradient(135deg, #0f172a 0%, #d8ff2e 100%);
+    color: #fff; font-weight: 700; font-size: 11px;
+    display: grid; place-items: center; flex-shrink: 0; overflow: hidden;
+  }
+  .ev-name { font-weight: 700; color: var(--ink); }
+  .ev-meta { font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap;
+  }
+  .badge.approved { background: var(--green-soft); color: var(--green); }
+  .badge.pending { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge.trending { background: var(--sky-soft); color: var(--sky); }
+  .badge.role { background: var(--surface-soft); color: var(--muted); border: 1px solid var(--line); }
+
+  .act-group { display: flex; flex-wrap: nowrap; gap: 6px; }
+  .act-btn {
+    padding: 6px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    transition: all .18s ease; white-space: nowrap;
+  }
+  .act-btn:hover { border-color: var(--ink); }
+  .act-btn.approve { background: var(--green); border-color: var(--green); color: #fff; }
+  .act-btn.trend.on { background: var(--accent); border-color: var(--accent); color: #08090a; }
+  .act-btn.del { color: var(--red); border-color: rgba(225, 29, 72, 0.3); }
+  .act-btn.del:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+  /* Quick Queue & Activity */
+  .queue-list { display: flex; flex-direction: column; gap: 10px; }
+  .queue-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 14px; border-radius: 13px; background: var(--surface-soft); border: 1px solid var(--line);
+  }
+  .activity-item { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .activity-item:last-child { border-bottom: none; }
+  .act-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-top: 5px; flex-shrink: 0; }
+  .act-time { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* Analytics Bars */
+  .bar-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .bar-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+  .bar-track { height: 10px; border-radius: 999px; background: var(--surface-soft); overflow: hidden; border: 1px solid var(--line); }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #08090a 0%, #d8ff2e 100%); }
+  body.dark .bar-fill { background: linear-gradient(90deg, #38bdf8 0%, #d8ff2e 100%); }
+
+  .city-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .city-card { padding: 18px; border-radius: 14px; background: var(--surface-soft); border: 1px solid var(--line); }
+  .city-card strong { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 22px; display: block; }
+  .city-card span { font-size: 12.5px; color: var(--muted); }
+
+  /* Moderation Cards */
+  .mod-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .mod-card {
+    background: var(--surface-soft); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .mod-card p { font-size: 13px; color: var(--muted); line-height: 1.5; flex: 1; }
+
+  /* Settings Switches */
+  .setting-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-row strong { display: block; font-size: 14px; margin-bottom: 2px; }
+  .setting-row span { font-size: 12.5px; color: var(--muted); }
+  .switch {
+    position: relative; width: 46px; height: 26px; border-radius: 999px;
+    background: var(--line); flex-shrink: 0; transition: background .2s ease;
+  }
+  .switch::after {
+    content: ""; position: absolute; top: 3px; left: 3px;
+    width: 20px; height: 20px; border-radius: 50%; background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.18); transition: transform .2s ease;
+  }
+  .switch.on { background: var(--accent); }
+  .switch.on::after { transform: translateX(20px); }
+
+  /* Slide-Over Inspect Drawer */
+  #drawerBackdrop {
+    position: fixed; inset: 0; background: rgba(11, 17, 32, 0.5);
+    backdrop-filter: blur(5px); opacity: 0; pointer-events: none; transition: opacity .25s ease; z-index: 80;
+  }
+  #drawerBackdrop.open { opacity: 1; pointer-events: auto; }
+  #inspectDrawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 94vw);
+    background: var(--surface); border-left: 1px solid var(--line);
+    box-shadow: -20px 0 50px rgba(0,0,0,0.22);
+    transform: translate3d(100%, 0, 0); transition: transform .35s cubic-bezier(.16,1,.3,1);
+    z-index: 85; display: flex; flex-direction: column; padding: 24px;
+  }
+  #inspectDrawer.open { transform: translate3d(0, 0, 0); }
+  .dr-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 16px 0; }
+  .dr-row { display: flex; justify-content: space-between; font-size: 13px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .dr-row span:first-child { color: var(--muted); }
+
+  /* Toast */
+  #toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 120;
+    padding: 12px 18px; border-radius: 12px;
+    background: #08090a; color: #fffdf9; font-size: 13px; font-weight: 600;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.3);
+    opacity: 0; transform: translateY(14px); pointer-events: none; transition: all .25s ease;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1180px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .mod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 268px; transform: translateX(-100%); transition: transform .3s ease; }
+    .sidebar.open { transform: translateX(0); }
+    .menu-toggle { display: grid; place-items: center; }
+    .top-search { display: none; }
+    .mod-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div>
+        <div class="brand-word">EVENTARA</div>
+        <div class="brand-sub">Super Admin Console</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-group-lbl">Command</div>
+      <div class="nav-list">
+        <button type="button" class="nav-item active" data-tab="overview">
+          <span class="nav-item-left"><span class="nav-icon">◈</span>Overview</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="events">
+          <span class="nav-item-left"><span class="nav-icon">✦</span>Events Queue</span>
+          <span class="nav-badge" id="badgePendingEvents">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="users">
+          <span class="nav-item-left"><span class="nav-icon">◎</span>Organizers &amp; Users</span>
+          <span class="nav-badge" id="badgePendingUsers">0</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="feed">
+          <span class="nav-item-left"><span class="nav-icon">◉</span>Feed Moderation</span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-group-lbl">Insights</div>
+      <div class="nav-list">
+        <button type="button" class="nav-item" data-tab="reports">
+          <span class="nav-item-left"><span class="nav-icon">▤</span>Analytics &amp; Export</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="settings">
+          <span class="nav-item-left"><span class="nav-icon">⚙</span>Platform Settings</span>
+        </button>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-group-lbl">Pages</div>
+      <div class="nav-list">
+        <a href="organizer-dashboard.html" class="nav-item" style="text-decoration:none;">
+          <span class="nav-item-left"><span class="nav-icon">◫</span>Organizer Studio</span>
+        </a>
+        <a href="admin-events.html" class="nav-item" style="text-decoration:none;">
+          <span class="nav-item-left"><span class="nav-icon">◳</span>All Events View</span>
+        </a>
+        <a href="login.html" class="nav-item" style="text-decoration:none;">
+          <span class="nav-item-left"><span class="nav-icon">→</span>Sign In Page</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="admin-profile">
+        <div class="admin-avatar">SA</div>
+        <div>
+          <div class="admin-name" id="adminName">Super Admin</div>
+          <div class="admin-role" id="adminEmail">admin@eventara.lk</div>
+        </div>
+      </div>
+      <a href="index.html" class="side-link">← View Live Site</a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+        <h1 class="page-title" id="pageTitle">Overview</h1>
+        <span class="mode-pill" id="modePill">Preview Data</span>
+      </div>
+      <div class="topbar-right">
+        <input type="search" id="globalSearch" class="top-search" placeholder="Search events or users… ( / )">
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐ Theme</button>
+        <button type="button" class="btn-primary" id="exportAllBtn">↓ Export CSV</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Tab 1: Overview -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Total Events</span><span class="kpi-icon">✦</span></div>
+            <div class="kpi-val" id="kpiTotalEvents">0</div>
+            <div class="kpi-trend" id="kpiApprovedSub">0 approved live</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Pending Approvals</span><span class="kpi-icon">⏳</span></div>
+            <div class="kpi-val" id="kpiPendingTotal">0</div>
+            <div class="kpi-trend warn" id="kpiPendingSub">Needs review</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Verified Organizers</span><span class="kpi-icon">◎</span></div>
+            <div class="kpi-val" id="kpiOrganizers">0</div>
+            <div class="kpi-trend">Active event hosts</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><span>Trending Featured</span><span class="kpi-icon">★</span></div>
+            <div class="kpi-val" id="kpiTrending">0</div>
+            <div class="kpi-trend">Highlighted on home</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Submissions &amp; Demand</h2>
+                <p class="panel-sub">Platform ticket interest across Sri Lanka</p>
+              </div>
+              <div class="seg" id="chartRange">
+                <button type="button" class="active" data-range="7d">7D</button>
+                <button type="button" data-range="30d">30D</button>
+                <button type="button" data-range="all">All</button>
+              </div>
+            </div>
+            <div id="chartBox" style="width:100%;height:230px;"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Action Queue</h2>
+                <p class="panel-sub">Pending items ready for instant approval</p>
+              </div>
+            </div>
+            <div class="queue-list" id="quickQueue"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Recent Admin Activity</h2>
+              <p class="panel-sub">Real-time log of moderation and approval actions</p>
+            </div>
+          </div>
+          <div id="activityFeed"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Events Queue -->
+      <section class="tab-panel" id="tab-events">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Events Moderation Queue</h2>
+              <p class="panel-sub">Approve pending listings, feature trending events, or remove expired ones.</p>
+            </div>
+            <button type="button" class="icon-btn" id="exportEventsBtn">↓ Events CSV</button>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-pills" id="eventStatusPills">
+              <button type="button" class="fpill active" data-est="all">All</button>
+              <button type="button" class="fpill" data-est="PENDING">Pending</button>
+              <button type="button" class="fpill" data-est="APPROVED">Approved</button>
+              <button type="button" class="fpill" data-est="TRENDING">Trending</button>
+            </div>
+            <select id="eventCatFilter" class="top-search" style="width:160px;">
+              <option value="all">All Categories</option>
+              <option value="music">Music</option>
+              <option value="tech">Tech</option>
+              <option value="food">Food</option>
+              <option value="art">Art</option>
+              <option value="business">Business</option>
+              <option value="sports">Sports</option>
+            </select>
+          </div>
+
+          <div class="bulk-bar" id="bulkBar">
+            <span id="bulkCount">0 selected</span>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="act-btn approve" id="bulkApproveBtn">Approve Selected</button>
+              <button type="button" class="act-btn" id="bulkClearBtn">Clear</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:36px;"><input type="checkbox" id="selectAllEvents"></th>
+                  <th>Event</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Organizer</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="eventsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Organizers & Users -->
+      <section class="tab-panel" id="tab-users">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Organizers &amp; User Accounts</h2>
+              <p class="panel-sub">Verify event hosts so they can publish listings to Eventara.</p>
+            </div>
+            <button type="button" class="icon-btn" id="exportUsersBtn">↓ Users CSV</button>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-pills" id="userRolePills">
+              <button type="button" class="fpill active" data-urole="all">All Roles</button>
+              <button type="button" class="fpill" data-urole="ORGANIZER">Organizers</button>
+              <button type="button" class="fpill" data-urole="USER">Users</button>
+              <button type="button" class="fpill" data-urole="PENDING">Pending Approval</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="usersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Feed Moderation -->
+      <section class="tab-panel" id="tab-feed">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Live Event Feed Moderation</h2>
+              <p class="panel-sub">Feature lineup drops or remove inappropriate posts from the public feed.</p>
+            </div>
+          </div>
+          <div class="mod-grid" id="modGrid"></div>
+        </div>
+      </section>
+
+      <!-- Tab 5: Analytics & Export -->
+      <section class="tab-panel" id="tab-reports">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Events by Category</h2>
+                <p class="panel-sub">Distribution of live and pending submissions</p>
+              </div>
+            </div>
+            <div id="catBars"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Top Cities</h2>
+                <p class="panel-sub">Where Sri Lankan audiences are most active</p>
+              </div>
+            </div>
+            <div class="city-grid" id="cityCards"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 6: Platform Settings -->
+      <section class="tab-panel" id="tab-settings">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Platform Controls</h2>
+              <p class="panel-sub">Preferences persist locally in this browser preview.</p>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div><strong>Auto-Approve Verified Organizers</strong><span>Allow previously verified clubs to publish updates without manual review.</span></div>
+            <button type="button" class="switch" data-setting="autoApprove"></button>
+          </div>
+          <div class="setting-row">
+            <div><strong>Allow Public Feed Posting</strong><span>Let visitors submit lineup drops and announcements to the Live Event Feed.</span></div>
+            <button type="button" class="switch on" data-setting="publicFeed"></button>
+          </div>
+          <div class="setting-row">
+            <div><strong>Email Digest Notifications</strong><span>Send daily summary alerts when new events or organizers await approval.</span></div>
+            <button type="button" class="switch on" data-setting="emailAlerts"></button>
+          </div>
+          <div class="setting-row">
+            <div><strong>Maintenance Banner</strong><span>Display a subtle scheduled-maintenance notice across the homepage.</span></div>
+            <button type="button" class="switch" data-setting="maintenance"></button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Inspect Slide-Over Drawer -->
+<div id="drawerBackdrop"></div>
+<aside id="inspectDrawer" aria-hidden="true">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line);">
+    <h3 style="font-family:'Gilda Display',serif;font-size:24px;font-weight:400;" id="drTitle">Event Details</h3>
+    <button type="button" class="icon-btn" id="drClose" style="padding:0 10px;height:32px;">✕</button>
+  </div>
+  <div class="dr-body" id="drBody"></div>
+  <div style="display:flex;gap:10px;padding-top:12px;border-top:1px solid var(--line);" id="drActions"></div>
+</aside>
+
+<div id="toast"></div>
+
+<script>
+(() => {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const toastEl = document.getElementById("toast"); let toastT;
+  const toast = msg => { toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("show"), 2600); };
+
+  const DEMO_EVENTS = [
+    { id: 101, title: "Aluth Kalawak Live Fest", category: "music", venue: "Viharamahadevi Park, Colombo", eventDate: "2026-12-27", organizerEmail: "nforce@nsbm.lk", status: "APPROVED", trending: true, ticketInfo: "LKR 2,500", description: "Open-air student music and arts night featuring three live bands and light projections." },
+    { id: 102, title: "Nadagama Sunset Acoustic", category: "music", venue: "Coconut Tree Hill, Mirissa", eventDate: "2026-12-29", organizerEmail: "hello@southcoast.lk", status: "APPROVED", trending: true, ticketInfo: "LKR 3,500", description: "Coastal sunset concert with acoustic sets and beachside lantern seating." },
+    { id: 103, title: "Code Colombo Summit 2026", category: "tech", venue: "Shangri-La Ballroom, Colombo", eventDate: "2027-01-08", organizerEmail: "team@devguild.lk", status: "PENDING", trending: false, ticketInfo: "LKR 4,000", description: "Full-day developer conference covering AI agents, cloud scale, and modern web UX." },
+    { id: 104, title: "Colombo Street Food Promenade", category: "food", venue: "Galle Face Green, Colombo", eventDate: "2027-01-04", organizerEmail: "events@tastecolombo.lk", status: "APPROVED", trending: false, ticketInfo: "LKR 1,200", description: "Forty-plus local vendors serving kotthu, hoppers, seafood grills, and artisan desserts." },
+    { id: 105, title: "Lanka Twilight Art Walk", category: "art", venue: "Fort Heritage Courtyard, Galle", eventDate: "2027-01-12", organizerEmail: "curator@lankaart.lk", status: "PENDING", trending: false, ticketInfo: "LKR 1,800", description: "Evening gallery crawl featuring twelve interactive installations and live sketching." },
+    { id: 106, title: "Founders Night Harbour", category: "business", venue: "Port City Deck, Colombo", eventDate: "2027-01-16", organizerEmail: "circle@founders.lk", status: "PENDING", trending: false, ticketInfo: "LKR 5,500", description: "Rooftop pitch showcase and networking evening for Sri Lankan startup founders." },
+    { id: 107, title: "Galle Lighthouse Sunrise 5K", category: "sports", venue: "Galle Fort Gate, Galle", eventDate: "2027-01-19", organizerEmail: "run@galleclub.lk", status: "APPROVED", trending: false, ticketInfo: "LKR 1,500", description: "Community coastal morning run with coffee bar and recovery stretch session." },
+    { id: 108, title: "Kandy Cultural Fusion Night", category: "art", venue: "Lake Club Pavilion, Kandy", eventDate: "2027-01-24", organizerEmail: "stage@kandyarts.lk", status: "APPROVED", trending: true, ticketInfo: "LKR 2,200", description: "Contemporary choreography blended with traditional Kandyan percussion." }
+  ];
+  const DEMO_USERS = [
+    { id: 1, name: "Dinuja Ransara", email: "admin@eventara.lk", role: "SUPER_ADMIN", approved: true },
+    { id: 2, name: "NFORCE Club NSBM", email: "nforce@nsbm.lk", role: "ORGANIZER", approved: true },
+    { id: 3, name: "Colombo Dev Guild", email: "team@devguild.lk", role: "ORGANIZER", approved: false },
+    { id: 4, name: "South Coast Live", email: "hello@southcoast.lk", role: "ORGANIZER", approved: true },
+    { id: 5, name: "Lanka Art Collective", email: "curator@lankaart.lk", role: "ORGANIZER", approved: false },
+    { id: 6, name: "Founders Circle LK", email: "circle@founders.lk", role: "ORGANIZER", approved: false },
+    { id: 7, name: "Kavindu Perera", email: "kavindu@mail.lk", role: "USER", approved: true },
+    { id: 8, name: "Nethmi Silva", email: "nethmi@mail.lk", role: "USER", approved: true }
+  ];
+  const DEMO_FEED = [
+    { id: "f1", author: "NFORCE Club", tag: "Lineup", time: "2h ago", text: "Soundcheck is complete for Aluth Kalawak Fest! Three live bands under the open sky this week.", likes: 52, pinned: true },
+    { id: "f2", author: "Colombo Dev Guild", tag: "Flash Sale", time: "5h ago", text: "Limited early-builder workshop passes just opened for Code Colombo Summit at Shangri-La.", likes: 38, pinned: false },
+    { id: "f3", author: "South Coast Live", tag: "Announcement", time: "1d ago", text: "Golden hour starts at 5:30 PM in Mirissa. Sunset cabanas are going fast!", likes: 61, pinned: false }
+  ];
+
+  let liveMode = false;
+  let events = [...DEMO_EVENTS];
+  let users = [...DEMO_USERS];
+  let feedPosts = JSON.parse(localStorage.getItem("ev_feed_v3") || "null") || [...DEMO_FEED];
+  let selectedEventIds = new Set();
+  let eventStatusFilter = "all";
+  let userRoleFilter = "all";
+  let chartRange = "7d";
+  let activity = [
+    { text: "Console initialized and synced with platform metrics.", time: "Just now" },
+    { text: "3 new event submissions queued for Super Admin review.", time: "14 mins ago" },
+    { text: "NFORCE Club verified as a trusted campus organizer.", time: "2 hrs ago" }
+  ];
+
+  const logActivity = text => {
+    activity.unshift({ text, time: "Just now" });
+    activity = activity.slice(0, 8);
+    renderActivity();
+  };
+
+  // Try connecting to live Spring Boot backend first; fall back cleanly to Preview Data
+  async function loadBackendData() {
+    try {
+      const [meRes, evRes, usRes] = await Promise.all([
+        fetch("/api/auth/me", { credentials: "same-origin" }),
+        fetch("/api/events", { credentials: "same-origin" }),
+        fetch("/api/admin/users", { credentials: "same-origin" })
+      ]);
+      if (evRes.ok && usRes.ok) {
+        liveMode = true;
+        events = await evRes.json();
+        users = await usRes.json();
+        if (meRes.ok) {
+          const me = await meRes.json();
+          if (me?.name) document.getElementById("adminName").textContent = me.name;
+          if (me?.email) document.getElementById("adminEmail").textContent = me.email;
+        }
+        const mp = document.getElementById("modePill");
+        mp.textContent = "Live Backend";
+        mp.classList.add("live");
+        logActivity("Connected to live Spring Boot API.");
+      }
+    } catch (_) {
+      // Offline/Canvas preview mode
+    }
+    renderAll();
+  }
+
+  // API mutations with graceful offline fallback
+  async function approveEventById(id) {
+    if (liveMode) {
+      const r = await fetch(`/api/events/${id}/approve`, { method: "PUT", credentials: "same-origin" });
+      if (!r.ok) { toast("Failed to approve event"); return; }
+    }
+    const ev = events.find(x => x.id === id);
+    if (ev) { ev.status = "APPROVED"; logActivity(`Approved event "${ev.title}".`); toast(`Approved: ${ev.title}`); }
+    selectedEventIds.delete(id);
+    renderAll();
+  }
+  async function toggleTrendingById(id) {
+    const ev = events.find(x => x.id === id);
+    if (!ev) return;
+    const next = !ev.trending;
+    if (liveMode) {
+      const r = await fetch(`/api/events/${id}/trending?trending=${next}`, { method: "PUT", credentials: "same-origin" });
+      if (!r.ok) { toast("Failed to update trending"); return; }
+    }
+    ev.trending = next;
+    logActivity(`${next ? "Featured" : "Unfeatured"} "${ev.title}" as Trending.`);
+    toast(next ? "Added to Trending ★" : "Removed from Trending");
+    renderAll();
+  }
+  async function deleteEventById(id) {
+    const ev = events.find(x => x.id === id);
+    if (!ev) return;
+    if (liveMode) {
+      const r = await fetch(`/api/events/${id}`, { method: "DELETE", credentials: "same-origin" });
+      if (!r.ok) { toast("Failed to delete event"); return; }
+    }
+    events = events.filter(x => x.id !== id);
+    selectedEventIds.delete(id);
+    logActivity(`Removed event "${ev.title}".`);
+    toast(`Deleted: ${ev.title}`);
+    closeDrawer();
+    renderAll();
+  }
+  async function approveUserById(id) {
+    if (liveMode) {
+      const r = await fetch(`/api/admin/users/${id}/approve`, { method: "PUT", credentials: "same-origin" });
+      if (!r.ok) { toast("Failed to approve user"); return; }
+    }
+    const u = users.find(x => x.id === id);
+    if (u) { u.approved = true; logActivity(`Verified organizer "${u.name}".`); toast(`Approved: ${u.name}`); }
+    renderAll();
+  }
+
+  // CSV export helper
+  function downloadCSV(filename, headers, rows) {
+    const csv = [headers, ...rows].map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = filename; a.click();
+    URL.revokeObjectURL(url);
+    toast(`Exported ${filename}`);
+  }
+
+  // Render KPIs & Sidebar badges
+  function renderKPIs() {
+    const pendEv = events.filter(e => e.status === "PENDING").length;
+    const appEv = events.filter(e => e.status === "APPROVED").length;
+    const pendUs = users.filter(u => !u.approved).length;
+    const orgs = users.filter(u => u.role === "ORGANIZER" && u.approved).length;
+    const tr = events.filter(e => e.trending).length;
+
+    document.getElementById("kpiTotalEvents").textContent = events.length;
+    document.getElementById("kpiApprovedSub").textContent = `${appEv} approved live`;
+    document.getElementById("kpiPendingTotal").textContent = pendEv + pendUs;
+    document.getElementById("kpiPendingSub").textContent = `${pendEv} events · ${pendUs} accounts`;
+    document.getElementById("kpiOrganizers").textContent = orgs;
+    document.getElementById("kpiTrending").textContent = tr;
+
+    document.getElementById("badgePendingEvents").textContent = pendEv;
+    document.getElementById("badgePendingUsers").textContent = pendUs;
+    document.getElementById("badgePendingEvents").style.display = pendEv ? "inline-flex" : "none";
+    document.getElementById("badgePendingUsers").style.display = pendUs ? "inline-flex" : "none";
+  }
+
+  // Interactive SVG Chart
+  function renderChart() {
+    const datasets = {
+      "7d": { labels: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], vals: [18, 29, 24, 42, 58, 76, 64] },
+      "30d": { labels: ["Wk 1","Wk 2","Wk 3","Wk 4"], vals: [140, 210, 185, 290] },
+      "all": { labels: ["Sep","Oct","Nov","Dec","Jan"], vals: [320, 460, 590, 740, 880] }
+    };
+    const d = datasets[chartRange];
+    const maxV = Math.max(...d.vals, 1);
+    const w = 620, h = 210, pad = 34;
+    const step = (w - pad * 2) / Math.max(d.vals.length - 1, 1);
+    const pts = d.vals.map((v, i) => [pad + i * step, h - pad - ((v / maxV) * (h - pad * 2))]);
+    const line = pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+    const area = `${line} L${pts[pts.length - 1][0]},${h - pad} L${pts[0][0]},${h - pad} Z`;
+
+    document.getElementById("chartBox").innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="evGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d8ff2e" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#d8ff2e" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        ${[0, 0.5, 1].map(t => `<line x1="${pad}" y1="${pad + t * (h - pad * 2)}" x2="${w - pad}" y2="${pad + t * (h - pad * 2)}" stroke="currentColor" opacity="0.1"/>`).join("")}
+        <path d="${area}" fill="url(#evGrad)"/>
+        <path d="${line}" fill="none" stroke="#d8ff2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        ${pts.map((p, i) => `
+          <circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#08090a" stroke="#d8ff2e" stroke-width="2.5"/>
+          <text x="${p[0]}" y="${h - 10}" text-anchor="middle" fill="currentColor" opacity="0.6" font-size="11.5" font-weight="600">${d.labels[i]}</text>
+          <text x="${p[0]}" y="${p[1] - 12}" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">${d.vals[i]}</text>
+        `).join("")}
+      </svg>`;
+  }
+
+  function renderQuickQueue() {
+    const q = document.getElementById("quickQueue");
+    const pendEv = events.filter(e => e.status === "PENDING").slice(0, 3);
+    const pendUs = users.filter(u => !u.approved).slice(0, 2);
+    if (!pendEv.length && !pendUs.length) {
+      q.innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted);font-size:13px;">All caught up — zero pending approvals!</div>`;
+      return;
+    }
+    q.innerHTML = [
+      ...pendEv.map(e => `<div class="queue-item"><div><div style="font-weight:700;font-size:13px;">${esc(e.title)}</div><div style="font-size:11.5px;color:var(--muted);">Event · ${esc(e.eventDate)}</div></div><button type="button" class="act-btn approve" data-qa-ev="${e.id}">Approve</button></div>`),
+      ...pendUs.map(u => `<div class="queue-item"><div><div style="font-weight:700;font-size:13px;">${esc(u.name)}</div><div style="font-size:11.5px;color:var(--muted);">${esc(u.role)} · ${esc(u.email)}</div></div><button type="button" class="act-btn approve" data-qa-us="${u.id}">Verify</button></div>`)
+    ].join("");
+    q.querySelectorAll("[data-qa-ev]").forEach(b => b.addEventListener("click", () => approveEventById(Number(b.dataset.qaEv))));
+    q.querySelectorAll("[data-qa-us]").forEach(b => b.addEventListener("click", () => approveUserById(Number(b.dataset.qaUs))));
+  }
+
+  function renderActivity() {
+    document.getElementById("activityFeed").innerHTML = activity.map(a => `
+      <div class="activity-item">
+        <span class="act-dot"></span>
+        <div><div>${esc(a.text)}</div><div class="act-time">${esc(a.time)}</div></div>
+      </div>`).join("");
+  }
+
+  function renderEventsTable() {
+    const q = document.getElementById("globalSearch").value.trim().toLowerCase();
+    const cat = document.getElementById("eventCatFilter").value;
+    const list = events.filter(e => {
+      if (eventStatusFilter === "PENDING" && e.status !== "PENDING") return false;
+      if (eventStatusFilter === "APPROVED" && e.status !== "APPROVED") return false;
+      if (eventStatusFilter === "TRENDING" && !e.trending) return false;
+      if (cat !== "all" && (e.category || "").toLowerCase() !== cat) return false;
+      if (q && !`${e.title} ${e.venue} ${e.organizerEmail} ${e.category}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const tb = document.getElementById("eventsTbody");
+    tb.innerHTML = list.length ? list.map(e => `
+      <tr>
+        <td><input type="checkbox" class="ev-chk" data-chk="${e.id}" ${selectedEventIds.has(e.id) ? "checked" : ""}></td>
+        <td>
+          <div class="ev-cell">
+            <div class="ev-thumb">${esc((e.category || "EV").slice(0,2).toUpperCase())}</div>
+            <div><div class="ev-name">${esc(e.title)}</div><div class="ev-meta">${esc(e.venue || "TBA")}</div></div>
+          </div>
+        </td>
+        <td><span class="badge role">${esc(e.category || "General")}</span></td>
+        <td style="white-space:nowrap;">${esc(e.eventDate || "TBA")}</td>
+        <td style="color:var(--muted);">${esc(e.organizerEmail || "—")}</td>
+        <td>
+          <span class="badge ${e.status === "APPROVED" ? "approved" : "pending"}">${esc(e.status)}</span>
+          ${e.trending ? `<span class="badge trending" style="margin-left:4px;">★ Hot</span>` : ""}
+        </td>
+        <td>
+          <div class="act-group">
+            ${e.status !== "APPROVED" ? `<button type="button" class="act-btn approve" data-ev-app="${e.id}">Approve</button>` : ""}
+            <button type="button" class="act-btn trend ${e.trending ? "on" : ""}" data-ev-tr="${e.id}">★</button>
+            <button type="button" class="act-btn" data-ev-view="${e.id}">Inspect</button>
+            <button type="button" class="act-btn del" data-ev-del="${e.id}">✕</button>
+          </div>
+        </td>
+      </tr>`).join("") : `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px;">No matching events found.</td></tr>`;
+
+    tb.querySelectorAll("[data-ev-app]").forEach(b => b.addEventListener("click", () => approveEventById(Number(b.dataset.evApp))));
+    tb.querySelectorAll("[data-ev-tr]").forEach(b => b.addEventListener("click", () => toggleTrendingById(Number(b.dataset.evTr))));
+    tb.querySelectorAll("[data-ev-view]").forEach(b => b.addEventListener("click", () => openInspect(Number(b.dataset.evView))));
+    tb.querySelectorAll("[data-ev-del]").forEach(b => b.addEventListener("click", () => deleteEventById(Number(b.dataset.evDel))));
+    tb.querySelectorAll(".ev-chk").forEach(chk => chk.addEventListener("change", () => {
+      const id = Number(chk.dataset.chk);
+      chk.checked ? selectedEventIds.add(id) : selectedEventIds.delete(id);
+      syncBulkBar();
+    }));
+    syncBulkBar();
+  }
+
+  function syncBulkBar() {
+    const bar = document.getElementById("bulkBar");
+    bar.classList.toggle("show", selectedEventIds.size > 0);
+    document.getElementById("bulkCount").textContent = `${selectedEventIds.size} selected`;
+  }
+
+  function renderUsersTable() {
+    const q = document.getElementById("globalSearch").value.trim().toLowerCase();
+    const list = users.filter(u => {
+      if (userRoleFilter === "PENDING" && u.approved) return false;
+      if (userRoleFilter !== "all" && userRoleFilter !== "PENDING" && u.role !== userRoleFilter) return false;
+      if (q && !`${u.name} ${u.email} ${u.role}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const tb = document.getElementById("usersTbody");
+    tb.innerHTML = list.map(u => `
+      <tr>
+        <td style="font-weight:700;">${esc(u.name)}</td>
+        <td style="color:var(--muted);">${esc(u.email)}</td>
+        <td><span class="badge role">${esc(u.role)}</span></td>
+        <td><span class="badge ${u.approved ? "approved" : "pending"}">${u.approved ? "Verified" : "Pending"}</span></td>
+        <td>${!u.approved ? `<button type="button" class="act-btn approve" data-us-app="${u.id}">Approve</button>` : `<span style="font-size:12px;color:var(--muted);">Active</span>`}</td>
+      </tr>`).join("");
+    tb.querySelectorAll("[data-us-app]").forEach(b => b.addEventListener("click", () => approveUserById(Number(b.dataset.usApp))));
+  }
+
+  function renderModFeed() {
+    const g = document.getElementById("modGrid");
+    g.innerHTML = feedPosts.map(p => `
+      <article class="mod-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <strong style="font-size:14px;">${esc(p.author)}</strong>
+          <span class="badge ${p.pinned ? "trending" : "role"}">${p.pinned ? "Pinned" : esc(p.tag)}</span>
+        </div>
+        <p>${esc(p.text)}</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);padding-top:8px;border-top:1px solid var(--line);">
+          <span>♥ ${p.likes || 0} · ${esc(p.time)}</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="act-btn ${p.pinned ? "trend on" : ""}" data-mpin="${esc(p.id)}">${p.pinned ? "Unpin" : "Pin"}</button>
+            <button type="button" class="act-btn del" data-mdel="${esc(p.id)}">Remove</button>
+          </div>
+        </div>
+      </article>`).join("");
+    g.querySelectorAll("[data-mpin]").forEach(b => b.addEventListener("click", () => {
+      const p = feedPosts.find(x => x.id === b.dataset.mpin);
+      if (p) { p.pinned = !p.pinned; localStorage.setItem("ev_feed_v3", JSON.stringify(feedPosts)); toast(p.pinned ? "Post pinned" : "Post unpinned"); renderModFeed(); }
+    }));
+    g.querySelectorAll("[data-mdel]").forEach(b => b.addEventListener("click", () => {
+      feedPosts = feedPosts.filter(x => x.id !== b.dataset.mdel);
+      localStorage.setItem("ev_feed_v3", JSON.stringify(feedPosts));
+      logActivity("Removed a post from the Live Event Feed.");
+      toast("Post removed from feed");
+      renderModFeed();
+    }));
+  }
+
+  function renderAnalytics() {
+    const counts = {};
+    events.forEach(e => { const c = (e.category || "other").toLowerCase(); counts[c] = (counts[c] || 0) + 1; });
+    const maxC = Math.max(...Object.values(counts), 1);
+    document.getElementById("catBars").innerHTML = Object.entries(counts).sort((a,b) => b[1]-a[1]).map(([c, n]) => `
+      <div class="bar-row">
+        <div class="bar-top"><span style="text-transform:capitalize;">${esc(c)}</span><span>${n} event${n===1?"":"s"}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${(n / maxC * 100).toFixed(0)}%;"></div></div>
+      </div>`).join("");
+
+    const cities = { Colombo: 0, Mirissa: 0, Galle: 0, Kandy: 0 };
+    events.forEach(e => {
+      const v = (e.venue || "").toLowerCase();
+      Object.keys(cities).forEach(city => { if (v.includes(city.toLowerCase())) cities[city]++; });
+    });
+    document.getElementById("cityCards").innerHTML = Object.entries(cities).map(([city, n]) => `
+      <div class="city-card"><strong>${city}</strong><span>${n} listed event${n===1?"":"s"}</span></div>`).join("");
+  }
+
+  // Inspect Slide-Over Drawer
+  const drawer = document.getElementById("inspectDrawer");
+  const backdrop = document.getElementById("drawerBackdrop");
+  function openInspect(id) {
+    const ev = events.find(x => x.id === id);
+    if (!ev) return;
+    document.getElementById("drTitle").textContent = ev.title;
+    document.getElementById("drBody").innerHTML = `
+      <p style="font-size:13.5px;color:var(--muted);line-height:1.55;">${esc(ev.description || "No description provided.")}</p>
+      <div class="dr-row"><span>Status</span><span class="badge ${ev.status === "APPROVED" ? "approved" : "pending"}">${esc(ev.status)}</span></div>
+      <div class="dr-row"><span>Category</span><strong style="text-transform:capitalize;">${esc(ev.category || "—")}</strong></div>
+      <div class="dr-row"><span>Date</span><strong>${esc(ev.eventDate || "—")}</strong></div>
+      <div class="dr-row"><span>Venue</span><strong>${esc(ev.venue || "—")}</strong></div>
+      <div class="dr-row"><span>Ticket Info</span><strong>${esc(ev.ticketInfo || "TBA")}</strong></div>
+      <div class="dr-row"><span>Organizer</span><strong>${esc(ev.organizerEmail || "—")}</strong></div>`;
+    document.getElementById("drActions").innerHTML = `
+      ${ev.status !== "APPROVED" ? `<button type="button" class="btn-primary" id="drApprove">Approve Event</button>` : ""}
+      <button type="button" class="act-btn trend ${ev.trending ? "on" : ""}" id="drTrend" style="height:38px;padding:0 14px;">${ev.trending ? "Unfeature" : "★ Feature"}</button>
+      <button type="button" class="act-btn del" id="drDel" style="height:38px;padding:0 14px;margin-left:auto;">Delete</button>`;
+    document.getElementById("drApprove")?.addEventListener("click", () => { approveEventById(ev.id); openInspect(ev.id); });
+    document.getElementById("drTrend")?.addEventListener("click", () => { toggleTrendingById(ev.id); openInspect(ev.id); });
+    document.getElementById("drDel")?.addEventListener("click", () => deleteEventById(ev.id));
+    drawer.classList.add("open"); backdrop.classList.add("open");
+  }
+  function closeDrawer() { drawer.classList.remove("open"); backdrop.classList.remove("open"); }
+  document.getElementById("drClose").addEventListener("click", closeDrawer);
+  backdrop.addEventListener("click", closeDrawer);
+
+  function renderAll() {
+    renderKPIs(); renderChart(); renderQuickQueue(); renderActivity();
+    renderEventsTable(); renderUsersTable(); renderModFeed(); renderAnalytics();
+  }
+
+  // Navigation Tabs
+  const titles = {
+    overview: "Overview", events: "Events Queue", users: "Organizers & Users",
+    feed: "Feed Moderation", reports: "Analytics & Export", settings: "Platform Settings"
+  };
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const tab = btn.dataset.tab;
+      document.querySelectorAll(".nav-item").forEach(x => x.classList.toggle("active", x === btn));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tab}`));
+      document.getElementById("pageTitle").textContent = titles[tab] || "Console";
+      document.getElementById("sidebar").classList.remove("open");
+    });
+  });
+
+  // Event & UI listeners
+  document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("sidebar").classList.toggle("open"));
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    localStorage.setItem("ev_admin_dark", document.body.classList.contains("dark") ? "1" : "0");
+  });
+  if (localStorage.getItem("ev_admin_dark") === "1") document.body.classList.add("dark");
+
+  document.querySelectorAll("#chartRange button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#chartRange button").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); chartRange = b.dataset.range; renderChart();
+  }));
+  document.querySelectorAll("#eventStatusPills .fpill").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#eventStatusPills .fpill").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); eventStatusFilter = b.dataset.est; renderEventsTable();
+  }));
+  document.querySelectorAll("#userRolePills .fpill").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#userRolePills .fpill").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); userRoleFilter = b.dataset.urole; renderUsersTable();
+  }));
+  document.getElementById("eventCatFilter").addEventListener("change", renderEventsTable);
+  document.getElementById("globalSearch").addEventListener("input", () => { renderEventsTable(); renderUsersTable(); });
+  document.getElementById("selectAllEvents").addEventListener("change", e => {
+    document.querySelectorAll(".ev-chk").forEach(c => {
+      c.checked = e.target.checked;
+      const id = Number(c.dataset.chk);
+      e.target.checked ? selectedEventIds.add(id) : selectedEventIds.delete(id);
+    });
+    syncBulkBar();
+  });
+  document.getElementById("bulkApproveBtn").addEventListener("click", async () => {
+    for (const id of [...selectedEventIds]) await approveEventById(id);
+  });
+  document.getElementById("bulkClearBtn").addEventListener("click", () => { selectedEventIds.clear(); renderEventsTable(); });
+
+  document.getElementById("exportEventsBtn").addEventListener("click", () => {
+    downloadCSV("eventara-events.csv", ["ID","Title","Category","Date","Venue","Organizer","Status","Trending"],
+      events.map(e => [e.id, e.title, e.category, e.eventDate, e.venue, e.organizerEmail, e.status, e.trending]));
+  });
+  document.getElementById("exportUsersBtn").addEventListener("click", () => {
+    downloadCSV("eventara-users.csv", ["ID","Name","Email","Role","Approved"],
+      users.map(u => [u.id, u.name, u.email, u.role, u.approved]));
+  });
+  document.getElementById("exportAllBtn").addEventListener("click", () => {
+    downloadCSV("eventara-full-report.csv", ["Type","ID","Name/Title","Category/Role","Status","Owner/Email"],
+      [...events.map(e => ["EVENT", e.id, e.title, e.category, e.status, e.organizerEmail]),
+       ...users.map(u => ["USER", u.id, u.name, u.role, u.approved ? "APPROVED" : "PENDING", u.email])]);
+  });
+
+  document.querySelectorAll(".switch").forEach(sw => {
+    const key = "ev_set_" + sw.dataset.setting;
+    const saved = localStorage.getItem(key);
+    if (saved === "1") sw.classList.add("on");
+    else if (saved === "0") sw.classList.remove("on");
+    sw.addEventListener("click", () => {
+      sw.classList.toggle("on");
+      localStorage.setItem(key, sw.classList.contains("on") ? "1" : "0");
+      toast("Setting saved");
+    });
+  });
+
+  window.addEventListener("keydown", e => {
+    if (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName)) {
+      e.preventDefault(); document.getElementById("globalSearch").focus();
+    }
+    if (e.key === "Escape") closeDrawer();
+  });
+
+  loadBackendData();
+})();
+</script>
+</body>
+</html>
