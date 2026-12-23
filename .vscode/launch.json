@@ -7,8 +7,7 @@
             "cwd": "${workspaceFolder}",
             "mainClass": "com.eventmanagement.portal.PortalApplication",
             "projectName": "portal",
-            "args": "",
-            "envFile": "${workspaceFolder}/.env"
+            "args": ""
         }
     ]
 }
