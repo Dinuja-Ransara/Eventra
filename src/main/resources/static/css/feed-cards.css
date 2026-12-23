@@ -1,0 +1,9 @@
+/* Feed cards: picture on the left, post on the right */
+#gfStream.gf-stream{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:18px;columns:auto;max-width:none}
+#gfStream .gf-card{display:grid;grid-template-columns:38% 1fr;grid-template-rows:auto 1fr auto;column-gap:16px;padding:12px;margin:0;width:100%;min-height:210px}
+#gfStream .gf-media{grid-column:1;grid-row:1/4;margin:0;height:100%;aspect-ratio:auto;border-radius:16px;overflow:hidden;position:relative}
+#gfStream .gf-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#gfStream .gf-card-head{grid-column:2;grid-row:1;flex-wrap:wrap;gap:8px;padding:0;margin:0}
+#gfStream .gf-text{grid-column:2;grid-row:2;margin:10px 0;padding:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+#gfStream .gf-actions{grid-column:2;grid-row:3;padding:8px 0 0;margin:0;flex-wrap:wrap;gap:6px}
+@media(max-width:520px){#gfStream .gf-card{grid-template-columns:1fr;grid-template-rows:180px auto auto auto}#gfStream .gf-card>*{grid-column:1;grid-row:auto}}
