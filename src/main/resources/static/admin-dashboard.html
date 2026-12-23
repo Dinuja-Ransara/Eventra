@@ -811,7 +811,7 @@ function render(){
   const waiting=events.filter(e=>e.status!=='APPROVED');
   $('kpis').innerHTML=[['Estimated revenue',lkr(tickets.reduce((a,t)=>a+price(t),0))],['Tickets sold',tickets.length],['Events',events.length],['Accounts',users.length]].map(([a,b],i)=>`<div class="kpi-card ${i?'':'blue'}"><span>${a}</span><strong>${b}</strong></div>`).join('');
   $('pending').innerHTML=table(['Event','Organizer','Date','Actions'],waiting.filter(hit).map(e=>[esc(e.title),esc(e.organizerEmail),esc(e.eventDate),eventActions(e)]));
-  $('grid').innerHTML=events.filter(hit).map(e=>`<article class="ev-card"><div class="ev-thumb"><img src="${e.imagePath?'sources/'+encodeURIComponent(e.imagePath):'aluth-kalawak-poster.jpg'}" alt="" onerror="this.onerror=null;this.src='aluth-kalawak-poster.jpg'"><span class="status-tag ${e.status==='APPROVED'?'':'draft'}">${esc(e.status)}</span></div><div class="ev-body"><h4>${esc(e.title)}</h4><div class="ev-meta">${esc(e.venue)}, ${esc(e.eventDate)}<br>${esc(e.organizerEmail)}</div><div class="ev-actions" style="flex-wrap:wrap;justify-content:flex-start">${eventActions(e)}</div></div></article>`).join('')||'<p>No events found.</p>';
+  $('grid').innerHTML=events.filter(hit).map(e=>`<article class="ev-card" data-card-id="${e.id}" style="cursor:pointer" title="Click for event analytics"><div class="ev-thumb"><img src="${e.imagePath?'sources/'+encodeURIComponent(e.imagePath):'aluth-kalawak-poster.jpg'}" alt="" onerror="this.onerror=null;this.src='aluth-kalawak-poster.jpg'"><span class="status-tag ${e.status==='APPROVED'?'':'draft'}">${esc(e.status)}</span></div><div class="ev-body"><h4>${esc(e.title)}</h4><div class="ev-meta">${esc(e.venue)}, ${esc(e.eventDate)}<br>${esc(e.organizerEmail)}</div><div class="ev-actions" style="flex-wrap:wrap;justify-content:flex-start">${eventActions(e)}</div></div></article>`).join('')||'<p>No events found.</p>';
   const shown=tickets.filter(hit);
   $('guests').innerHTML=table(['Code','Guest','Event','Status',''],shown.map(t=>[esc(t.code),esc(t.userEmail),esc(t.eventTitle),badge(t.checkedIn,'Checked in','Not yet'),btn('checkin',t.id,t.checkedIn?'Undo':'Check in')]));
   $('sales').innerHTML=table(['Code','Buyer','Event','Tier','Price',''],shown.map(t=>[esc(t.code),esc(t.userEmail),esc(t.eventTitle),esc(t.tier),lkr(price(t)),btn('refund',t.id,'Cancel ticket')]));
@@ -1114,6 +1114,68 @@ $('q').oninput=()=>{render();people()};show('overview');load().catch(x=>alert(x.
       }
     });
   }
+})();
+</script>
+
+<div id="adminAnalyticsModal" style="display:none;position:fixed;inset:0;z-index:9990;background:rgba(2,6,23,0.6);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;color:#0f172a;border-radius:22px;max-width:520px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.35);max-height:90vh;overflow:auto">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px">
+      <div>
+        <span id="aaBadges" style="display:inline-flex;gap:6px;margin-bottom:6px"></span>
+        <h3 id="aaTitle" style="margin:0;font-size:20px;font-weight:800">Event Analytics</h3>
+        <p id="aaMeta" style="margin:4px 0 0;font-size:13px;color:#64748b"></p>
+      </div>
+      <button type="button" id="aaCloseBtn" class="btn-soft" style="padding:6px 10px">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+      <div style="background:#f1f5f9;border-radius:14px;padding:12px 14px"><div style="font-size:11.5px;color:#64748b;font-weight:600">Tickets Sold</div><div id="aaSold" style="font-size:22px;font-weight:800;margin-top:2px">0</div></div>
+      <div style="background:#ecfdf5;border-radius:14px;padding:12px 14px"><div style="font-size:11.5px;color:#059669;font-weight:600">Est. Revenue</div><div id="aaRev" style="font-size:22px;font-weight:800;color:#047857;margin-top:2px">LKR 0</div></div>
+    </div>
+    <div id="aaTiers" style="margin-bottom:14px"></div>
+    <div id="aaOrg" style="font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:12px"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const modal = document.getElementById('adminAnalyticsModal');
+  const closeBtn = document.getElementById('aaCloseBtn');
+  if (!modal) return;
+  closeBtn?.addEventListener('click', () => { modal.style.display = 'none'; });
+  modal.addEventListener('click', e => { if (e.target === modal) modal.style.display = 'none'; });
+  const grid = document.getElementById('grid');
+  grid?.addEventListener('click', e => {
+    if (e.target.closest('button')) return;
+    const card = e.target.closest('[data-card-id]');
+    if (!card || typeof events === 'undefined') return;
+    const ev = events.find(x => x.id === Number(card.dataset.cardId));
+    if (!ev) return;
+    const evTickets = (typeof tickets !== 'undefined' ? tickets : []).filter(t => t.eventId === ev.id);
+    const parseTiers = info => String(info || 'General: LKR 0').split('|').map(p => {
+      const [nm, pr] = p.split(':');
+      return { name: (nm || 'General').trim(), price: Number(((pr || '').match(/[\d,]+/) || ['0'])[0].replace(/,/g, '')) };
+    }).filter(t => t.name);
+    const tiers = parseTiers(ev.ticketInfo);
+    const pm = Object.fromEntries(tiers.map(t => [t.name.toLowerCase(), t.price]));
+    const fb = tiers[0]?.price || 0;
+    const rev = evTickets.reduce((s, t) => s + (pm[String(t.tier || '').toLowerCase()] ?? fb), 0);
+    const byTier = {};
+    tiers.forEach(t => { byTier[t.name] = { count: 0, price: t.price }; });
+    evTickets.forEach(t => {
+      const k = t.tier || 'General';
+      if (!byTier[k]) byTier[k] = { count: 0, price: pm[k.toLowerCase()] ?? fb };
+      byTier[k].count++;
+    });
+    const safeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+    document.getElementById('aaTitle').textContent = ev.title;
+    document.getElementById('aaMeta').textContent = (ev.venue || '') + ' · ' + (ev.eventDate || '') + ' · ' + (ev.category || 'Event');
+    document.getElementById('aaBadges').innerHTML = '<span class="badge ' + (ev.status === 'APPROVED' ? 'ok' : 'wait') + '">' + safeHtml(ev.status) + '</span>' + (ev.trending ? '<span class="badge" style="background:#fef3c7;color:#92400e">Trending</span>' : '');
+    document.getElementById('aaSold').textContent = evTickets.length;
+    document.getElementById('aaRev').textContent = 'LKR ' + rev.toLocaleString('en-US');
+    document.getElementById('aaTiers').innerHTML = '<div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:8px">Ticket Tiers Breakdown</div>' +
+      Object.entries(byTier).map(([name, info]) => '<div style="display:flex;justify-content:space-between;padding:8px 10px;background:#f8fafc;border-radius:10px;margin-bottom:6px;font-size:13px"><span><strong>' + safeHtml(name) + '</strong> · LKR ' + info.price.toLocaleString('en-US') + '</span><span>' + info.count + ' sold</span></div>').join('');
+    document.getElementById('aaOrg').textContent = 'Organizer: ' + (ev.organizerEmail || 'N/A');
+    modal.style.display = 'flex';
+  });
 })();
 </script>
 </body></html>

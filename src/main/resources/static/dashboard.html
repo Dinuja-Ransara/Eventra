@@ -1100,12 +1100,20 @@
     </div>
     <form id="createEventForm" class="form-grid">
       <div class="field full"><label>Event Title</label><input id="ceTitle" type="text" placeholder="Sunset Jazz at Galle Face" required></div>
-      <div class="field"><label>City</label><input id="ceCity" type="text" value="Colombo" required></div>
-      <div class="field"><label>Date</label><input id="ceDate" type="date" value="2026-12-28" required></div>
+      <div class="field"><label>Location / Venue</label><input id="ceLocation" type="text" placeholder="e.g. Temple of the Tooth" required></div>
+      <div class="field"><label>City</label><input id="ceCity" type="text" placeholder="e.g. Kandy" value="Colombo" required></div>
+      <div class="field"><label>Start Date</label><input id="ceDate" type="date" value="2026-12-28" required></div>
+      <div class="field"><label>End Date (optional)</label><input id="ceDateEnd" type="date"></div>
       <div class="field"><label>Capacity</label><input id="ceCap" type="number" value="400" min="20" required></div>
-      <div class="field"><label>Ticket Price (LKR)</label><input id="cePrice" type="number" value="2500" min="0" required></div>
-      <div class="field full"><label>Category</label><select id="ceCat"><option value="travel">Travel &amp; tours</option><option value="festival">Festival</option><option value="music">Music</option><option value="food">Food</option><option value="arts">Arts &amp; culture</option><option value="tech">Tech</option><option value="sports">Sports</option></select></div>
-      <div class="field full"><label>Description</label><input id="ceDesc"></div>
+      <div class="field"><label>Category (pick or type)</label><input id="ceCat" type="text" list="ceCatList" placeholder="e.g. Music, Cultural Festival" value="music" required><datalist id="ceCatList"><option value="travel">Travel &amp; tours</option><option value="festival">Festival</option><option value="music">Music</option><option value="food">Food</option><option value="arts">Arts &amp; culture</option><option value="tech">Tech</option><option value="sports">Sports</option></datalist></div>
+      <div class="field full">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <label style="margin:0">Ticket Tiers &amp; Prices (LKR)</label>
+          <button type="button" id="addTierBtn" class="btn-soft" style="padding:4px 10px;font-size:12px">+ Add Tier</button>
+        </div>
+        <div id="tierRows" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+      <div class="field full"><label>Description</label><input id="ceDesc" placeholder="Brief overview of the event"></div>
       <div class="field full"><label>Offer (optional)</label><input id="ceOffer" placeholder="10% off for early birds"></div>
       <div class="field full"><label>Card thumbnail</label><input id="ceImg" type="file" accept="image/png,image/jpeg,image/webp"></div>
       <div class="field full" style="margin-top:6px"><button type="submit" class="btn-black" style="width:100%;justify-content:center">Publish Event →</button></div>
@@ -1113,6 +1121,24 @@
   </div>
 </div>
 
+<div id="evAnalyticsModal" style="display:none;position:fixed;inset:0;z-index:9990;background:rgba(2,6,23,0.6);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;color:#0f172a;border-radius:22px;max-width:520px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.35);max-height:90vh;overflow:auto">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px">
+      <div>
+        <span id="eaBadges" style="display:inline-flex;gap:6px;margin-bottom:6px"></span>
+        <h3 id="eaTitle" style="margin:0;font-size:20px;font-weight:800">Event Analytics</h3>
+        <p id="eaMeta" style="margin:4px 0 0;font-size:13px;color:#64748b"></p>
+      </div>
+      <button type="button" id="eaCloseBtn" class="btn-soft" style="padding:6px 10px">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+      <div style="background:#f1f5f9;border-radius:14px;padding:12px 14px"><div style="font-size:11.5px;color:#64748b;font-weight:600">Tickets Sold</div><div id="eaSold" style="font-size:22px;font-weight:800;margin-top:2px">0</div></div>
+      <div style="background:#eff6ff;border-radius:14px;padding:12px 14px"><div style="font-size:11.5px;color:#2563eb;font-weight:600">Est. Revenue</div><div id="eaRev" style="font-size:22px;font-weight:800;color:#1d4ed8;margin-top:2px">LKR 0</div></div>
+    </div>
+    <div id="eaTiers" style="margin-bottom:14px"></div>
+    <div style="font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:12px">Click Edit or Delete on the card to manage this event.</div>
+  </div>
+</div>
 <div id="toast"></div>
 
 <script>
@@ -1222,7 +1248,7 @@
     document.getElementById("evCountLbl").textContent = `${list.length} event${list.length === 1 ? "" : "s"}`;
     document.getElementById("evGrid").innerHTML = list.map(e => {
       const pct = Math.min(100, Math.round(e.sold / e.cap * 100));
-      return `<article class="ev-card">
+      return `<article class="ev-card" data-card-id="${e.id}" style="cursor:pointer" title="Click for event analytics">
         <div class="ev-thumb"><img src="${e.img}" alt="${e.title}"><span class="status-tag ${e.status}">${e.status === "draft" ? "PENDING" : "LIVE"}</span></div>
         <div class="ev-body">
           <h4>${e.title}</h4>
@@ -1339,11 +1365,62 @@
     return d;
   }
   const priceOf = e => Number((String(e?.ticketInfo || "").match(/LKR\s*([\d,]+)/) || [0, "0"])[1].replace(/,/g, ""));
+  let lastTickets = [];
+  const tierRowsEl = $id("tierRows");
+  function addTierRow(name = "General", price = 2500) {
+    if (!tierRowsEl) return;
+    const row = document.createElement("div");
+    row.style.cssText = "display:grid;grid-template-columns:1.3fr 1fr auto;gap:8px;align-items:center";
+    row.innerHTML = `<input type="text" class="tier-name" placeholder="Tier name (e.g. VIP)" value="${safe(name)}" required><input type="number" class="tier-price" placeholder="Price LKR" min="0" value="${Number(price) || 0}" required><button type="button" class="btn-soft tier-del" style="padding:8px 10px;color:#ef4444" title="Remove tier">✕</button>`;
+    row.querySelector(".tier-del").addEventListener("click", () => { if (tierRowsEl.children.length > 1) row.remove(); });
+    tierRowsEl.appendChild(row);
+  }
+  function resetTierRows(tiers) {
+    if (!tierRowsEl) return;
+    tierRowsEl.innerHTML = "";
+    (tiers && tiers.length ? tiers : [{ name: "General", price: 2500 }]).forEach(t => addTierRow(t.name, t.price));
+  }
+  $id("addTierBtn")?.addEventListener("click", () => addTierRow("", 0));
+  resetTierRows();
+
+  const parseTiers = info => String(info || "General: LKR 0").split("|").map(part => {
+    const [nm, pr] = part.split(":");
+    return { name: (nm || "General").trim(), price: Number(((pr || "").match(/[\d,]+/) || ["0"])[0].replace(/,/g, "")) };
+  }).filter(t => t.name);
+
+  function openAnalytics(evObj) {
+    const modal = $id("evAnalyticsModal");
+    if (!modal || !evObj) return;
+    const evTickets = lastTickets.filter(t => t.eventId === evObj.id);
+    const tiers = parseTiers(evObj.ticketInfo);
+    const tierPriceMap = Object.fromEntries(tiers.map(t => [t.name.toLowerCase(), t.price]));
+    const fallbackPrice = tiers[0]?.price || 0;
+    const totalRev = evTickets.reduce((s, t) => s + (tierPriceMap[String(t.tier || "").toLowerCase()] ?? fallbackPrice), 0);
+    const byTier = {};
+    tiers.forEach(t => { byTier[t.name] = { count: 0, price: t.price }; });
+    evTickets.forEach(t => {
+      const k = t.tier || "General";
+      if (!byTier[k]) byTier[k] = { count: 0, price: tierPriceMap[k.toLowerCase()] ?? fallbackPrice };
+      byTier[k].count++;
+    });
+    $id("eaTitle").textContent = evObj.title;
+    $id("eaMeta").textContent = `${evObj.venue || ""} · ${evObj.eventDate || ""} · ${evObj.category || "Event"}`;
+    $id("eaBadges").innerHTML = `<span class="badge ${evObj.status === "APPROVED" ? "ok" : "wait"}">${evObj.status === "APPROVED" ? "LIVE" : "PENDING"}</span>` + (evObj.trending ? `<span class="badge" style="background:#fef3c7;color:#92400e">Trending</span>` : "");
+    $id("eaSold").textContent = evTickets.length;
+    $id("eaRev").textContent = "LKR " + totalRev.toLocaleString("en-US");
+    $id("eaTiers").innerHTML = `<div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:8px">Ticket Tiers Breakdown</div>` +
+      Object.entries(byTier).map(([name, info]) => `<div style="display:flex;justify-content:space-between;padding:8px 10px;background:#f8fafc;border-radius:10px;margin-bottom:6px;font-size:13px"><span><strong>${safe(name)}</strong> · LKR ${info.price.toLocaleString("en-US")}</span><span>${info.count} sold</span></div>`).join("");
+    modal.style.display = "flex";
+  }
+  $id("eaCloseBtn")?.addEventListener("click", () => { $id("evAnalyticsModal").style.display = "none"; });
+  $id("evAnalyticsModal")?.addEventListener("click", e => { if (e.target.id === "evAnalyticsModal") e.target.style.display = "none"; });
+
   async function load() {
     const me = await api("/api/auth/me");
     raw = await api(me.role === "SUPER_ADMIN" ? "/api/events" : "/api/events/organizer/" + encodeURIComponent(me.email));
     const t = await api("/api/organizer/tickets");
-    events = raw.map(e => ({ id: e.id, title: safe(e.title), city: safe(e.venue), date: safe(e.eventDate), price: priceOf(e), sold: t.filter(x => x.eventId === e.id).length, status: e.status === "APPROVED" ? "live" : "draft", img: e.imagePath ? "sources/" + encodeURIComponent(e.imagePath) : "aluth-kalawak-poster.jpg" }));
+    lastTickets = t;
+    events = raw.map(e => ({ id: e.id, title: safe(e.title), city: safe(e.venue), date: safe(e.eventDate), price: priceOf(e), sold: t.filter(x => x.eventId === e.id).length, cap: 400, status: e.status === "APPROVED" ? "live" : "draft", img: e.imagePath ? "sources/" + encodeURIComponent(e.imagePath) : "aluth-kalawak-poster.jpg" }));
     attendees = t.map(x => ({ id: x.id, name: safe(x.userEmail), event: safe(x.eventTitle), tier: safe(x.tier), checked: !!x.checkedIn }));
     $id("ordBody").innerHTML = t.map(x => `<tr><td><strong>${safe(x.code)}</strong></td><td>${safe(x.userEmail)}</td><td>${safe(x.eventTitle)}</td><td><strong>LKR ${priceOf(raw.find(e => e.id === x.eventId)).toLocaleString("en-US")}</strong></td><td><span class="badge ok">Booked</span></td></tr>`).join("");
     renderEvents(); renderAttendees();
@@ -1354,13 +1431,52 @@
     let imagePath = old.imagePath || "";
     const file = $id("ceImg").files[0];
     if (file) { const fd = new FormData(); fd.append("file", file); const up = await fetch("/api/events/upload-image", { method: "POST", body: fd }); if (!up.ok) return toast("Image upload failed (JPG, PNG or WebP)"); imagePath = (await up.json()).imagePath; }
-    await api(editing ? "/api/events/" + editing : "/api/events", editing ? "PUT" : "POST", { ...old, imagePath, description: $id("ceDesc").value, category: $id("ceCat").value, offer: $id("ceOffer").value, title: $id("ceTitle").value.trim(), venue: $id("ceCity").value.trim(), eventDate: $id("ceDate").value, ticketInfo: "General: LKR " + Number($id("cePrice").value) });
-    editing = null; e.target.reset(); closeM(); await load(); goPage("events"); toast("Sent to the admin for approval");
+    const loc = ($id("ceLocation")?.value || "").trim();
+    const city = ($id("ceCity")?.value || "").trim();
+    const fullVenue = loc && city ? (loc.toLowerCase().includes(city.toLowerCase()) ? loc : `${loc}, ${city}`) : (loc || city);
+    const startD = $id("ceDate").value;
+    const endD = ($id("ceDateEnd")?.value || "").trim();
+    if (endD && endD < startD) return toast("End date must be on or after start date");
+    const eventDate = endD && endD !== startD ? `${startD} to ${endD}` : startD;
+    const tierPairs = [...tierRowsEl.children].map(r => {
+      const n = r.querySelector(".tier-name").value.trim();
+      const p = Number(r.querySelector(".tier-price").value || 0);
+      return n ? `${n}: LKR ${p}` : "";
+    }).filter(Boolean);
+    const ticketInfo = tierPairs.length ? tierPairs.join(" | ") : "General: LKR 0";
+    await api(editing ? "/api/events/" + editing : "/api/events", editing ? "PUT" : "POST", { ...old, imagePath, description: $id("ceDesc").value, category: $id("ceCat").value.trim(), offer: $id("ceOffer").value, title: $id("ceTitle").value.trim(), venue: fullVenue, eventDate, ticketInfo });
+    editing = null; e.target.reset(); resetTierRows(); closeM(); await load(); goPage("events"); toast("Sent to the admin for approval");
   });
   $id("evGrid").addEventListener("click", e => {
-    const x = raw.find(r => r.id === Number(e.target.dataset.edit));
-    if (!x) return;
-    editing = x.id; $id("ceCat").value = (x.category || "music").toLowerCase(); $id("ceDesc").value = x.description || ""; $id("ceOffer").value = x.offer || ""; $id("ceTitle").value = x.title; $id("ceCity").value = x.venue; $id("ceDate").value = x.eventDate; $id("cePrice").value = priceOf(x); openM();
+    if (e.target.dataset.edit) {
+      const x = raw.find(r => r.id === Number(e.target.dataset.edit));
+      if (!x) return;
+      editing = x.id;
+      $id("ceCat").value = x.category || "music";
+      $id("ceDesc").value = x.description || "";
+      $id("ceOffer").value = x.offer || "";
+      $id("ceTitle").value = x.title;
+      const vParts = String(x.venue || "").split(",");
+      if (vParts.length > 1) {
+        $id("ceCity").value = vParts.pop().trim();
+        $id("ceLocation").value = vParts.join(",").trim();
+      } else {
+        $id("ceLocation").value = x.venue || "";
+        $id("ceCity").value = x.venue || "";
+      }
+      const dParts = String(x.eventDate || "").split(/\s+to\s+/);
+      $id("ceDate").value = dParts[0] || "";
+      if ($id("ceDateEnd")) $id("ceDateEnd").value = dParts[1] || "";
+      resetTierRows(parseTiers(x.ticketInfo));
+      openM();
+      return;
+    }
+    if (e.target.dataset.del || e.target.closest("button")) return;
+    const card = e.target.closest("[data-card-id]");
+    if (card) {
+      const x = raw.find(r => r.id === Number(card.dataset.cardId));
+      if (x) openAnalytics(x);
+    }
   });
   $id("quickPostForm").addEventListener("submit", async e => {
     e.preventDefault();
@@ -1465,16 +1581,17 @@
   const ov = document.getElementById("page-overview") || document.getElementById("overview") || document.querySelector(".page.active");
   if (!ov || document.getElementById("evOvInsights")) return;
 
-  let events = [];
-  try {
-    const r = await fetch("/api/events");
-    if (r.ok) events = await r.json();
-  } catch (err) {}
   let me = {};
   try { const mr = await fetch("/api/auth/me"); if (mr.ok) me = await mr.json(); } catch (e) {}
+  let events = [];
+  try {
+    const evUrl = (!isAdmin && me.email) ? "/api/events/organizer/" + encodeURIComponent(me.email) : "/api/events";
+    const r = await fetch(evUrl);
+    if (r.ok) events = await r.json();
+  } catch (err) {}
   const approved = events.filter(e => !e.status || e.status === "APPROVED");
   const scoped = (!isAdmin && me.email) ? approved.filter(e => (e.organizerEmail || "").toLowerCase() === me.email.toLowerCase()) : approved;
-  const src = scoped.length ? scoped : (approved.length ? approved : events);
+  const src = (!isAdmin && me.email) ? scoped : approved;
 
   const catMap = {};
   src.forEach(e => {
