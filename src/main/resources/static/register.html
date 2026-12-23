@@ -4,10 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eventara — Sign up</title>
-    <meta name="description" content="Create an account to start discovering and hosting events on Eventara.">
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎉</text></svg>">
+    <title>Eventra — Sign up</title>
+    <meta name="description" content="Create an account to start discovering and hosting events on Eventra.">
+    <link rel="icon" type="image/png" href="img/eventra-logo.png">
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
     <style>
@@ -16,7 +15,7 @@
         }
 
         body.auth-body {
-            background-color: #0d1117;
+            background-color: #070b14;
             color: #fff;
             margin: 0;
             padding: 0;
@@ -33,12 +32,12 @@
 
         .auth-brand-panel {
             flex: 1;
-            background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+            background: linear-gradient(135deg, #0c1426 0%, #070b14 100%);
             padding: 60px;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            border-right: 1px solid #30363d;
+            border-right: 1px solid rgba(96,165,250,0.22);
         }
 
         .auth-brand-content {
@@ -63,7 +62,7 @@
             align-items: center;
             justify-content: center;
             padding: 40px;
-            background-color: #0d1117;
+            background-color: #070b14;
             overflow-y: auto;
         }
 
@@ -99,8 +98,8 @@
         .tab-btn {
             flex: 1;
             padding: 10px;
-            background: #161b22;
-            border: 1px solid #30363d;
+            background: #0c1426;
+            border: 1px solid rgba(96,165,250,0.22);
             color: white;
             border-radius: 8px;
             font-size: 13px;
@@ -146,8 +145,8 @@
         .input-icon-wrap input {
             width: 100%;
             padding: 11px 12px 11px 42px;
-            background: #161b22;
-            border: 1px solid #30363d;
+            background: #0c1426;
+            border: 1px solid rgba(96,165,250,0.22);
             border-radius: 8px;
             color: white;
             font-size: 14px;
@@ -184,9 +183,27 @@
             font-size: 13px;
             color: #8b949e;
         }
-    </style>
+    
+    .btn-primary-custom, button[type="submit"], .auth-submit {
+      background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%) !important;
+      border: 0 !important; color: #fff !important;
+      box-shadow: 0 8px 22px rgba(59,130,246,0.32) !important;
+    }
+    a { color: #60a5fa; }
+    input:focus { border-color: #3b82f6 !important; box-shadow: 0 0 0 3px rgba(59,130,246,0.22) !important; }
+  
+</style>
     <script src="js/safe.js"></script>
   <link rel="stylesheet" href="css/eventara-theme.css">
+<link rel="stylesheet" href="css/ceylon.css">
+<style id="ev-auth-mobile-fix">
+  @media (max-width: 860px) {
+    .auth-split { flex-direction: column !important; height: auto !important; min-height: 100svh !important; }
+    .auth-brand-panel { display: none !important; }
+    .auth-form-panel { width: 100% !important; min-height: 100svh !important; padding: 28px 20px !important; }
+    .auth-card { width: 100% !important; max-width: 420px !important; margin: 0 auto !important; }
+  }
+</style>
 </head>
 
 <body class="auth-body">
@@ -197,10 +214,10 @@
             <div class="auth-brand-content">
                 <a href="index.html" class="logo"
                     style="color:white; text-decoration:none; font-weight:bold; font-size:18px; margin-bottom: 24px; display: inline-flex; align-items:center; gap:8px;">
-                    <span class="bars"><span></span><span></span><span></span><span></span></span>Eventara
+                    <img src="img/eventra-logo.png" alt="Eventra logo" style="width:30px;height:30px;object-fit:contain;">Eventra
                 </a>
                 <h1>Build experiences that matter.</h1>
-                <p>Join Eventara today to host events, manage real-time tickets, and connect with your community
+                <p>Join Eventra today to host events, manage real-time tickets, and connect with your community
                     seamlessly.</p>
                 <div style="font-size:13px; color:#8b949e;">Built for creators in Sri Lanka</div>
             </div>
@@ -211,7 +228,7 @@
             <div class="auth-form-wrap">
                 <div class="auth-header">
                     <h2>Create an account</h2>
-                    <p>Get started with Eventara in seconds.</p>
+                    <p>Get started with Eventra in seconds.</p>
                 </div>
 
                 <!-- Role Select Tabs -->
@@ -229,7 +246,7 @@
                         <label>Full Name</label>
                         <div class="input-icon-wrap">
                             <i data-lucide="user" style="width:16px;height:16px"></i>
-                            <input type="text" id="reg-name" placeholder="Dinuja Ransara" required>
+                            <input type="text" id="reg-name" placeholder="Alex Perera" required>
                         </div>
                     </div>
 
@@ -255,7 +272,7 @@
                             <label>Organization / Club Name</label>
                             <div class="input-icon-wrap">
                                 <i data-lucide="building" style="width:16px;height:16px"></i>
-                                <input type="text" id="reg-org-name" placeholder="NFORCE Club / Tech Corp">
+                                <input type="text" id="reg-org-name" placeholder="Your Organization / Studio">
                             </div>
                         </div>
 
@@ -266,6 +283,10 @@
                                 <input type="text" id="reg-phone" placeholder="+94 77 123 4567">
                             </div>
                         </div>
+                        <div class="form-group"><label>Business address</label><div class="input-icon-wrap"><input type="text" id="reg-address" placeholder="Business address"></div></div>
+                        <div class="form-group"><label>Business registration or ID number</label><div class="input-icon-wrap"><input type="text" id="reg-regno" placeholder="Business registration or ID number"></div></div>
+                        <div class="form-group"><label>Website or social page (optional)</label><div class="input-icon-wrap"><input type="text" id="reg-website" placeholder="Website or social page (optional)"></div></div>
+
                     </div>
 
                     <button type="submit" id="submit-btn" class="btn-primary-custom">
@@ -328,6 +349,9 @@
                                 name: nameInput,
                                 email: emailInput,
                                 password: passwordInput,
+                                address: document.getElementById("reg-address").value,
+                                registrationNo: document.getElementById("reg-regno").value,
+                                website: document.getElementById("reg-website").value,
                                 role: roleInput,
                                 organizationName: orgNameInput,
                                 phone: phoneInput
@@ -354,6 +378,7 @@
             }
         });
     </script>
+<script src="js/ceylon.js"></script>
 </body>
 
 </html>

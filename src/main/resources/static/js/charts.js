@@ -51,7 +51,36 @@
   const recent = (tickets, events) => `<div class="card ch-wide table-wrap"><h3>Recent bookings</h3>${tickets.length ? `<table class="data"><tr><th>Code</th><th>Event</th><th>Buyer</th><th>Price</th><th>Status</th><th>Date</th></tr>${[...tickets].sort((a, b) => b.id - a.id).slice(0, 6).map(t => `<tr><td>${esc(t.code)}</td><td>${esc(t.eventTitle)}</td><td>${esc(t.userEmail)}</td><td>LKR ${price(events.find(e => e.id === t.eventId)).toLocaleString("en-US")}</td><td><span style="color:${t.checkedIn ? "#16a34a" : "#f59e0b"}">●</span> ${t.checkedIn ? "Checked in" : "Booked"}</td><td>${new Date(t.createdAt).toLocaleDateString("en-GB")}</td></tr>`).join("")}</table>` : "<p>No bookings yet.</p>"}</div>`;
   const tiles = (tickets, events) => `<div class="kpi-row ch-wide">${[["Estimated revenue", "LKR " + tickets.reduce((a, t) => a + price(events.find(e => e.id === t.eventId)), 0).toLocaleString("en-US")], ["Tickets sold", tickets.length], ["Live events", events.filter(e => e.status === "APPROVED").length], ["Waiting approval", events.filter(e => e.status !== "APPROVED").length]].map(([a, b], i) => `<div class="kpi-card ${i ? "" : "hi"}"><span>${a}</span><strong>${b}</strong></div>`).join("")}</div>`;
 
-  let box, last = "";
+  const analytics = (tickets, events) => {
+    const by = id => events.find(e => e.id === id), money = n => "LKR " + Math.round(n).toLocaleString("en-US");
+    const sum = (list, key, val) => list.reduce((m, x) => (m[key(x)] = (m[key(x)] || 0) + val(x), m), {});
+    const paid = t => price(by(t.eventId)), city = e => String(e?.venue || "Other").split(",").pop().trim();
+    const total = tickets.reduce((a, t) => a + paid(t), 0), buyers = count(tickets.map(t => t.userEmail));
+    const sold = count(tickets.map(t => t.eventId));
+    const prices = events.map(price).filter(Boolean);
+    const stats = [["Average ticket price sold", tickets.length ? money(total / tickets.length) : "No sales"], ["Average listed price", prices.length ? money(prices.reduce((a, b) => a + b, 0) / prices.length) : "None"], ["Check-in rate", tickets.length ? Math.round(tickets.filter(t => t.checkedIn).length / tickets.length * 100) + "%" : "No sales"], ["Repeat buyers", Object.values(buyers).filter(n => n > 1).length]];
+    const rows = events.map(e => [e, sold[e.id] || 0]).sort((a, b) => b[1] - a[1]);
+    return `<div class="kpi-row ch-wide">${stats.map(([a, b]) => `<div class="kpi-card"><span>${a}</span><strong>${b}</strong></div>`).join("")}</div>`
+      + donut("Events by category", count(events.map(e => (e.category || "Other").toLowerCase())))
+      + bars("Events by city", count(events.map(city)))
+      + bars("Events by month", count(events.map(e => new Date(e.eventDate + "T00:00").toLocaleString("en-US", { month: "short", year: "numeric" }))))
+      + bars("Listed ticket price by event", Object.fromEntries(events.map(e => [e.title, price(e)])), "LKR ")
+      + bars("Revenue by city", sum(tickets, t => city(by(t.eventId)), paid), "LKR ")
+      + donut("Tickets by tier", count(tickets.map(t => t.tier)))
+      + bars("Bookings by weekday", count(tickets.map(t => new Date(t.createdAt).toLocaleDateString("en-US", { weekday: "long" }))))
+      + (green ? bars("Revenue by organizer", sum(tickets, t => by(t.eventId)?.organizerEmail || "Unknown", paid), "LKR ") : "")
+      + `<div class="card ch-wide table-wrap"><h3>Event performance</h3><table class="data"><tr><th>Event</th><th>City</th><th>Date</th><th>Days left</th><th>Tickets</th><th>Revenue</th><th>Platform 5%</th></tr>${rows.map(([e, n]) => { const revenue = tickets.filter(t => t.eventId === e.id).reduce((a, t) => a + paid(t), 0), days = Math.ceil((new Date(e.eventDate + "T00:00") - Date.now()) / 864e5); return `<tr><td>${esc(e.title)}</td><td>${esc(city(e))}</td><td>${esc(e.eventDate)}</td><td>${days < 0 ? "Ended" : days}</td><td>${n}</td><td>${money(revenue)}</td><td>${money(revenue * 0.05)}</td></tr>`; }).join("")}</table></div>`;
+  };
+
+  // Real figures and a working export on the organizer's Orders page
+  const orders = (tickets, events) => {
+    const page = document.getElementById("page-orders"), total = tickets.reduce((a, t) => a + price(events.find(e => e.id === t.eventId)), 0);
+    page.querySelector(".kpi-row").innerHTML = [["Gross sales", "LKR " + total.toLocaleString("en-US")], ["Orders", tickets.length], ["Average order", "LKR " + Math.round(total / (tickets.length || 1)).toLocaleString("en-US")], ["Your net after 5%", "LKR " + Math.round(total * 0.95).toLocaleString("en-US")]].map(([a, b], i) => `<div class="kpi-card ${i ? "" : "blue"}"><span>${a}</span><strong>${b}</strong></div>`).join("");
+    const btn = page.querySelector(".page-toolbar button");
+    btn.removeAttribute("onclick");
+    btn.onclick = () => document.getElementById("repCsv").click();
+  };
+  let box, rep, last = "";
   async function draw() {
     const me = await get("/api/auth/me"), admin = me.role === "SUPER_ADMIN";
     const [events, tickets] = await Promise.all([get(admin ? "/api/events" : "/api/events/organizer/" + encodeURIComponent(me.email)), get("/api/organizer/tickets")]);
@@ -60,10 +89,21 @@
     last = key;
     const by = id => events.find(e => e.id === id), revenue = {};
     tickets.forEach(t => { const c = by(t.eventId)?.category || "Other"; revenue[c] = (revenue[c] || 0) + price(by(t.eventId)); });
+    const total = tickets.reduce((a, t) => a + price(by(t.eventId)), 0);
     const checked = tickets.filter(t => t.checkedIn).length;
+    const [report, reportHead] = [analytics(tickets, events), `<div class="card ch-wide"><h3>Download reports</h3><p>Platform fee is 5% of ticket sales. ${green ? "Your earnings: LKR " + Math.round(total * 0.05).toLocaleString("en-US") : "Your net: LKR " + Math.round(total * 0.95).toLocaleString("en-US")}</p><button class="btn-soft" id="repCsv">Download CSV</button> <button class="btn-soft" id="repPdf">Print / Save as PDF</button></div>`];
+    rep.innerHTML = reportHead + report;
+    if (!green) orders(tickets, events);
     box.innerHTML = (green ? "" : tiles(tickets, events)) + monthly(tickets) + `<div class="ch-strip ch-wide">${events.map(e => `<div class="ch-pic"><img src="${e.imagePath ? "sources/" + encodeURIComponent(e.imagePath) : "aluth-kalawak-poster.jpg"}" alt=""><span>${esc(e.title)}</span></div>`).join("")}</div>`
       + trend(tickets) + bars("Top events by tickets", count(tickets.map(t => t.eventTitle))) + bars("Estimated revenue by category", revenue, "LKR ")
-      + donut("Event status", count(events.map(e => e.status))) + donut("Check-ins", tickets.length ? { "Checked in": checked, "Not yet": tickets.length - checked } : {}) + recent(tickets, events);
+      + donut("Event status", count(events.map(e => e.status))) + donut("Check-ins", tickets.length ? { "Checked in": checked, "Not yet": tickets.length - checked } : {})  + recent(tickets, events);
+    document.getElementById("repPdf").onclick = () => print();
+    document.getElementById("repCsv").onclick = () => {
+      const rows = [["Code", "Event", "Buyer", "Price", "Platform fee 5%", "Organizer net"], ...tickets.map(t => { const p = price(by(t.eventId)); return [t.code, t.eventTitle, t.userEmail, p, p * 0.05, p * 0.95]; })];
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(v => '"' + String(v).replace(/^[=+@-]/, "'$&").replace(/"/g, '""') + '"').join(",")).join("\n")], { type: "text/csv" }));
+      a.download = "eventra-report.csv"; a.click();
+    };
   }
 
   const adminKpis = document.getElementById("kpis"), orgPage = document.getElementById("page-overview");
@@ -75,6 +115,9 @@
     const s = orgPage.querySelector(".bento-bottom"); if (s) s.style.display = "none"; // hides sample figures
     const t = orgPage.querySelector(".bento-top"); if (t) t.style.display = "none";
   } else return;
+  rep = document.createElement("div");
+  rep.className = "ch";
+  document.getElementById(adminKpis ? "reports" : "page-reports").prepend(rep);
   const run = () => draw().catch(() => {});
   run();
   setInterval(run, 15000);
