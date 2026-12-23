@@ -1,0 +1,6 @@
+package com.eventmanagement.portal.repository;
+
+import com.eventmanagement.portal.model.Message;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface MessageRepository extends JpaRepository<Message, Long> {}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eventara — Organizer Studio</title>
+<title>Eventra — Organizer Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -354,15 +354,61 @@
     .events-grid, .grid-2, .form-grid { grid-template-columns: 1fr; }
   }
 </style>
+<style id="ev-org-blue-theme">
+  :root {
+    --bg: #f3f8fc !important;
+    --bg-2: #eaf2f9 !important;
+    --panel: #ffffff !important;
+    --panel-strong: #f8fbfe !important;
+    --border: rgba(15, 23, 42, 0.08) !important;
+    --border-hi: rgba(63, 156, 230, 0.45) !important;
+    --ink: #0f172a !important;
+    --muted: #64748b !important;
+    --amber: #3f9ce6 !important;
+    --amber-hi: #0b4a80 !important;
+  }
+  html, body { background: #f3f8fc !important; color: #0f172a !important; }
+  .sidebar, aside, .rail {
+    background: #ffffff !important;
+    border-color: rgba(15,23,42,0.06) !important;
+    box-shadow: 0 4px 20px rgba(16,24,32,0.06) !important;
+  }
+  .nav-item.active, .sidebar a.active, .rail-btn.active {
+    background: #0b4a80 !important; color: #fff !important;
+  }
+  .card, .kpi-card, .panel, .stat-card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(15,23,42,0.06) !important;
+    box-shadow: 0 2px 14px rgba(16,24,32,0.05) !important;
+    border-radius: 20px !important;
+  }
+  button.primary, .btn-primary, .cta-btn, .btn-black {
+    background: linear-gradient(135deg, #3f9ce6, #0b4a80) !important;
+    color: #fff !important; border: 0 !important; border-radius: 999px !important;
+  }
+  a { color: #0b4a80; }
+  .ev-org-msg-banner {
+    margin: 18px 0; padding: 18px 20px; border-radius: 20px;
+    background: #fff; border: 1px solid rgba(15,23,42,0.08);
+    box-shadow: 0 2px 14px rgba(16,24,32,0.05);
+  }
+  .ev-org-msg-banner h3 { margin: 0 0 10px; font-size: 15px; color: #0f172a; }
+  .ev-org-msg-banner select, .ev-org-msg-banner textarea {
+    width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #cbd5e1;
+    background: #f8fafc; color: #0f172a; margin-bottom: 10px; font-family: inherit;
+  }
+</style>
+  <link rel="icon" type="image/png" href="img/eventra-logo-blue.png">
 </head>
 <body>
 <div class="app">
   <!-- Fixed Left Sidebar -->
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="brand-mark">E</div>
+      <div class="brand-mark" style="background:transparent;box-shadow:none;"><img src="img/eventra-logo-blue.png" alt="Eventra logo" style="width:32px;height:32px;object-fit:contain;"></div>
       <div>
-        <div class="brand-name">Eventara</div>
+        <div class="brand-name">Eventra</div>
         <div class="brand-role">Organizer Studio</div>
       </div>
     </div>
@@ -393,7 +439,7 @@
       <div class="profile-mini">
         <div class="p-ava">NF</div>
         <div style="min-width:0">
-          <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">NFORCE Club</div>
+          <div style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Eventra Events</div>
           <div style="font-size:11px;color:#34d399;">● Verified Organizer</div>
         </div>
       </div>
@@ -607,7 +653,7 @@
       <div class="grid-2">
         <div class="card" style="display:flex;flex-direction:column;gap:14px;">
           <h2 class="card-title">Organizer Profile</h2>
-          <div class="fg"><label>Club / Organization Name</label><input class="inp" value="NFORCE Club — NSBM Green University"></div>
+          <div class="fg"><label>Club / Organization Name</label><input class="inp" value="Eventra Events — Colombo"></div>
           <div class="fg"><label>Contact Email</label><input class="inp" value="organizer@eventara.lk"></div>
           <div class="fg"><label>Primary City</label><input class="inp" value="Colombo / Homagama"></div>
           <button class="btn btn-primary" onclick="toast('Profile changes saved!')" style="align-self:flex-start">Save Profile</button>
@@ -657,7 +703,7 @@
     { id: "p2", tag: "Flash Sale", text: "Final 20 Early-Bird workshop passes unlocked for Code Colombo Summit.", likes: 38, time: "5h ago" },
   ];
   const DEFAULT_PROMOS = [
-    { code: "NFORCE15", off: 15, uses: 42, active: true },
+    { code: "EVENTRA15", off: 15, uses: 42, active: true },
     { code: "EARLYBIRD20", off: 20, uses: 68, active: true },
     { code: "COLOMBO10", off: 10, uses: 19, active: false },
   ];
@@ -912,6 +958,32 @@
 
   function renderAll() { renderOverview(); renderEvents(); renderCreatePreview(); renderCalendar(); renderOrdersAndAttendees(); renderFeed(); renderPromos(); }
   renderAll();
+})();
+</script>
+<script id="ev-org-blue-js">
+(async function() {
+  const main = document.querySelector("main, .main, .content, .dash-main") || document.body;
+  if (!main || document.getElementById("evOrgMsgForm")) return;
+  let events = [];
+  try { const r = await fetch("/api/events"); if (r.ok) events = await r.json(); } catch (e) {}
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  const card = document.createElement("form");
+  card.id = "evOrgMsgForm";
+  card.className = "ev-org-msg-banner";
+  card.innerHTML = `<h3>Send Message / Notification</h3>
+    <select name="eventId" required>${events.map(e => `<option value="${e.id}">Ticket holders: ${esc(e.title)}</option>`).join("") || '<option value="0">All ticket holders</option>'}</select>
+    <textarea name="text" rows="3" maxlength="500" required placeholder="Announce lineup updates, gate times, or flash offers..."></textarea>
+    <button type="submit" class="btn-primary" style="padding:9px 18px;font-weight:700;cursor:pointer">Send Notification →</button>
+    <span id="evOrgMsgStat" style="margin-left:10px;font-size:12.5px;font-weight:600;color:#2563eb"></span>`;
+  card.onsubmit = async ev => {
+    ev.preventDefault();
+    const st = document.getElementById("evOrgMsgStat");
+    if (st) st.textContent = "Sending...";
+    const r = await fetch("/api/messages", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(card))) });
+    if (st) st.textContent = r.ok ? "✓ Notification sent!" : "Could not send (check login).";
+    if (r.ok) card.reset();
+  };
+  main.appendChild(card);
 })();
 </script>
 </body>

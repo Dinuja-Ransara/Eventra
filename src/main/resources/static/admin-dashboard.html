@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eventara — Admin Dashboard</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+<title>Eventra — Admin Dashboard</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
   :root {
     --bg: #f3f8fc;
     --surface: #ffffff;
@@ -639,8 +639,139 @@ td .btn-soft,.ev-actions .btn-soft{padding:6px 11px;font-size:12px;margin:2px}
 @media(max-height:640px){.rail .rail-sec-lbl,.rail .rail-brand{display:none}.rail .rail-btn{font-size:12px}}
 </style>
 <link rel="stylesheet" href="css/theme-green.css">
+<link rel="stylesheet" href="css/ceylon.css">
+<style>
+  .ev-grid, .ev-row, .events-strip { padding-right: 72px !important; }
+  .rail-brand { display: flex; align-items: center; gap: 8px; }
+
+  body, html { background: #f4f5f4 !important; }
+  .btn-black { background: #1f7a45 !important; color: #fff !important; }
+  .rail .rail-btn.active { background: #04483a !important; color: #fff !important; box-shadow: none !important; }
+  .kpi-card.hi, .kpi-card.blue { background: linear-gradient(170deg, #5cc425, #04483a) !important; color: #fff !important; }
+</style>
+<style id="ev-dash-creative">
+  .ev-live-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px;
+    background: rgba(31,122,69,0.10); color: #04483a;
+    font-size: 11.5px; font-weight: 700; margin-left: 10px; vertical-align: middle;
+  }
+  .ev-live-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #1f7a45;
+    box-shadow: 0 0 0 3px rgba(31,122,69,0.10);
+    animation: evPulse 2s ease-in-out infinite;
+  }
+  @keyframes evPulse { 50% { opacity: .45; transform: scale(.88); } }
+  .ov-quick {
+    display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 18px;
+  }
+  .ov-qbtn {
+    padding: 8px 15px; border-radius: 999px;
+    background: #fff; border: 1px solid rgba(15,23,42,0.10);
+    color: #04483a; font-size: 12.5px; font-weight: 600;
+    cursor: pointer; transition: all .18s ease;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  }
+  .ov-qbtn:hover {
+    background: #1f7a45; color: #fff; border-color: #1f7a45;
+    transform: translateY(-1px);
+  }
+  .kpi-card.hi, .kpi-card.blue {
+    background: linear-gradient(155deg,#5cc425 0%,#0b5d3b 55%,#04483a 100%) !important;
+    color: #fff !important;
+    position: relative; overflow: hidden;
+  }
+  .ev-chart-empty {
+    text-align: center; padding: 28px 16px; color: #64748b;
+    font-size: 13px; border: 1.5px dashed rgba(15,23,42,0.12);
+    border-radius: 14px; margin-top: 12px; background: rgba(248,250,252,0.8);
+  }
+  #openCreateBtn, .topbar .btn-black, header .btn-black {
+    background: #1f7a45 !important; color: #fff !important;
+    height: 38px !important; padding: 0 16px !important;
+    font-size: 13px !important; font-weight: 700 !important;
+    border-radius: 999px !important; border: 0 !important;
+    display: inline-flex !important; align-items: center !important; gap: 6px !important;
+    box-shadow: 0 6px 18px rgba(31,122,69,0.10) !important;
+    transition: transform .16s ease, filter .16s ease !important;
+  }
+  #openCreateBtn:hover, .topbar .btn-black:hover, header .btn-black:hover {
+    transform: translateY(-1px); filter: brightness(1.06);
+  }
+</style>
+<style id="ev-ov-charts-css">
+  #evOvInsights {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 4px 0 6px;
+  }
+  .ev-ov-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 20px;
+    width: 100%;
+    margin: 0;
+  }
+  @media (max-width: 980px) { .ev-ov-grid { grid-template-columns: 1fr; } }
+  .ev-c-card {
+    min-width: 0;
+    width: 100%;
+    background: #fff;
+    border-radius: 22px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 14px rgba(16,24,32,0.06);
+    border: 1px solid rgba(15,23,42,0.05);
+  }
+  .ev-c-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .ev-c-title { font-size: 15px; font-weight: 700; color: #0f172a; margin: 0; }
+  .ev-c-pill { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; background: rgba(31,122,69,0.08); color: #04483a; }
+  .ev-hbar-list { display: flex; flex-direction: column; gap: 11px; }
+  .ev-hbar-row { display: grid; grid-template-columns: minmax(76px, 110px) minmax(80px, 1fr) 36px; align-items: center; gap: 12px; font-size: 13px; }
+  .ev-hbar-lbl { color: #334155; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: capitalize; }
+  .ev-hbar-track { height: 10px; border-radius: 999px; background: #f1f5f9; overflow: hidden; }
+  .ev-hbar-fill { height: 100%; border-radius: 999px; transition: width .65s cubic-bezier(.22,1,.36,1); }
+  .ev-hbar-val { text-align: right; font-weight: 700; color: #0f172a; }
+  .ev-vbar-wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; height: 150px; padding-top: 12px; }
+  .ev-vbar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  .ev-vbar-amt { font-size: 10.5px; font-weight: 700; color: #475569; }
+  .ev-vbar-bar { width: 100%; max-width: 42px; border-radius: 10px 10px 4px 4px; background: linear-gradient(180deg, #5cc425, #1f7a45); transition: height .6s ease; min-height: 10px; }
+  .ev-vbar-name { font-size: 10.5px; color: #64748b; font-weight: 600; text-align: center; max-width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ev-donut-wrap { display: flex; align-items: center; gap: 24px; flex-wrap: nowrap; }
+  .ch .ev-donut-wrap svg, .ev-donut-wrap svg { width: 132px !important; height: 132px !important; max-width: 132px !important; flex-shrink: 0; }
+  .ev-legend { display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; }
+  .ev-leg-item { display: flex; align-items: center; gap: 8px; color: #334155; font-weight: 600; }
+  .ev-leg-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .ev-msg-card {
+    min-width: 0;
+    width: 100%;
+    background: #fff; border-radius: 22px; padding: 20px 22px;
+    box-shadow: 0 2px 14px rgba(16,24,32,0.06);
+    border: 1px solid rgba(15,23,42,0.05);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .ev-msg-in, .ev-msg-ta {
+    width: 100%; padding: 10px 13px; border-radius: 12px;
+    border: 1px solid #e2e8f0; background: #f8fafc;
+    font-family: inherit; font-size: 13px; color: #0f172a;
+    outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  .ev-msg-in:focus, .ev-msg-ta:focus { border-color: #1f7a45; box-shadow: 0 0 0 3px rgba(31,122,69,0.08); background: #fff; }
+  .ev-msg-btn {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 10px 20px; border-radius: 999px; border: 0;
+    background: linear-gradient(135deg, #1f7a45, #04483a); color: #fff;
+    font-weight: 700; font-size: 12.5px; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(31,122,69,0.08); transition: transform .15s ease;
+  }
+  .ev-msg-btn:hover { transform: translateY(-1px); }
+  .ev-msg-status { font-size: 12px; font-weight: 600; color: #1f7a45; min-height: 16px; }
+</style>
+  <link rel="icon" type="image/png" href="img/eventra-logo-green.png">
 </head><body><div class="app">
-<aside class="rail"><div class="rail-group"><div class="rail-brand"><div class="rail-brand-txt"><strong>EVENTARA</strong><span>Admin Studio</span></div></div><button class="rail-btn" data-page="overview"><span>⌂</span><span class="rail-lbl">Overview</span></button><button class="rail-btn" data-page="events"><span>▦</span><span class="rail-lbl">Events</span></button><button class="rail-btn" data-page="organizers"><span>★</span><span class="rail-lbl">Organizers</span></button><button class="rail-btn" data-page="attendees"><span>◎</span><span class="rail-lbl">Attendees & Check-in</span></button><button class="rail-btn" data-page="orders"><span>▤</span><span class="rail-lbl">Orders & Revenue</span></button><button class="rail-btn" data-page="users"><span>☺</span><span class="rail-lbl">Admins</span></button><button class="rail-btn" data-page="feed"><span>✎</span><span class="rail-lbl">Feed</span></button><button class="rail-btn" data-page="reports"><span>◔</span><span class="rail-lbl">Reports</span></button><button class="rail-btn" data-page="settings"><span>⚙</span><span class="rail-lbl">Platform Settings</span></button><button class="rail-btn" data-page="audit"><span>≡</span><span class="rail-lbl">Audit Log</span></button></div>
+<aside class="rail"><div class="rail-group"><div class="rail-brand"><img src="img/eventra-logo-green.png" alt="Eventra logo" style="width:32px;height:32px;object-fit:contain;flex-shrink:0;"><div class="rail-brand-txt"><strong>Eventra</strong><span>Admin Studio</span></div></div><button class="rail-btn" data-page="overview"><span>⌂</span><span class="rail-lbl">Overview</span></button><button class="rail-btn" data-page="events"><span>▦</span><span class="rail-lbl">Events</span></button><button class="rail-btn" data-page="organizers"><span>★</span><span class="rail-lbl">Organizers</span></button><button class="rail-btn" data-page="attendees"><span>◎</span><span class="rail-lbl">Attendees & Check-in</span></button><button class="rail-btn" data-page="orders"><span>▤</span><span class="rail-lbl">Orders & Revenue</span></button><button class="rail-btn" data-page="users"><span>☺</span><span class="rail-lbl">Admins</span></button><button class="rail-btn" data-page="feed"><span>✎</span><span class="rail-lbl">Feed</span></button><button class="rail-btn" data-page="reports"><span>◔</span><span class="rail-lbl">Reports</span></button><button class="rail-btn" data-page="settings"><span>⚙</span><span class="rail-lbl">Platform Settings</span></button><button class="rail-btn" data-page="audit"><span>≡</span><span class="rail-lbl">Audit Log</span></button></div>
 <div class="rail-group"><button class="rail-btn" data-go="index.html"><span>↗</span><span class="rail-lbl">Live Site</span></button><button class="rail-btn" id="logout"><span>⎋</span><span class="rail-lbl">Log out</span></button></div></aside>
 <main class="main">
 <header class="topbar"><div class="greet"><h1>Hi, Admin!</h1><p>Full control of events, tickets and accounts.</p></div>
@@ -686,7 +817,7 @@ function render(){
   $('sales').innerHTML=table(['Code','Buyer','Event','Tier','Price',''],shown.map(t=>[esc(t.code),esc(t.userEmail),esc(t.eventTitle),esc(t.tier),lkr(price(t)),btn('refund',t.id,'Cancel ticket')]));
   $('people').innerHTML=table(['Name','Email','Role','Status','Actions'],users.filter(u=>u.role==='SUPER_ADMIN'&&hit(u)).map(u=>[esc(u.name),esc(u.email),esc(u.role),badge(u.approved,'Active','Blocked or pending'),btn('edituser',u.id,'Edit')+(u.role==='SUPER_ADMIN'?'':(u.approved?btn('suspend',u.id,'Suspend'):btn('ok',u.id,'Approve'))+btn('deluser',u.id,'Delete'))]));
 }
-function extra(){$('posts').innerHTML=table(['Author','Tag','Post',''],feed.map(p=>[esc(p.author),esc(p.tag),esc(p.text),btn('editpost',p.id,'Edit')+btn('delpost',p.id,'Delete')]));const h=['Name','Tickets','Revenue','Commission'];$('byEvent').innerHTML='<h3>By event</h3>'+table(h,sum(t=>t.eventTitle));$('byCat').innerHTML='<h3>By category</h3>'+table(h,sum(t=>events.find(e=>e.id===t.eventId)?.category||'Other'));$('log').innerHTML=table(['When','Who','Action'],logs.map(l=>[esc(new Date(l.createdAt).toLocaleString()),esc(l.actor),esc(l.detail)]))}
+function extra(){$('posts').innerHTML=table(['Author','Tag','Post',''],feed.map(p=>[esc(p.author),esc(p.tag),esc(p.text)+(p.status==='PENDING'?' <b>(waiting)</b>':''),(p.status==='PENDING'?btn('okpost',p.id,'Approve'):'')+btn('editpost',p.id,'Edit')+btn('delpost',p.id,'Delete')]));const h=['Name','Tickets','Revenue','Commission'];$('byEvent').innerHTML='<h3>By event</h3>'+table(h,sum(t=>t.eventTitle));$('byCat').innerHTML='<h3>By category</h3>'+table(h,sum(t=>events.find(e=>e.id===t.eventId)?.category||'Other'));$('log').innerHTML=table(['When','Who','Action'],logs.map(l=>[esc(new Date(l.createdAt).toLocaleString()),esc(l.actor),esc(l.detail)]))}
 const userActions=u=>btn('edituser',u.id,'Edit')+(u.approved?btn('suspend',u.id,'Suspend'):btn('ok',u.id,'Approve'))+btn('deluser',u.id,'Delete');
 function people(){
   const q=$('q').value.toLowerCase(),list=role=>users.filter(u=>u.role===role&&(u.name+' '+u.email).toLowerCase().includes(q));
@@ -697,10 +828,10 @@ function people(){
   $('members').innerHTML='<h3>Attendee accounts</h3>'+table(['Attendee','Status','Tickets','Actions'],list('USER').map(u=>[who(u),status(u),tickets.filter(t=>t.userEmail===u.email).length,userActions(u)]));
 }
 async function load(){[events,tickets,users,cfg,logs,feed]=await Promise.all(['/api/events','/api/tickets/all','/api/admin/users','/api/admin/settings','/api/admin/audit','/api/feed'].map(u=>api(u)));render();people();extra();prefs()}
-const sum=(key)=>{const m={};tickets.forEach(t=>{const k=key(t);m[k]??=[0,0];m[k][0]++;m[k][1]+=price(t)});return Object.entries(m).map(([k,[n,v]])=>[esc(k),n,lkr(v),lkr(Math.round(v*(cfg.commission||0)/100))])};
+const sum=(key)=>{const m={};tickets.forEach(t=>{const k=key(t);m[k]??=[0,0];m[k][0]++;m[k][1]+=price(t)});return Object.entries(m).map(([k,[n,v]])=>[esc(k),n,lkr(v),lkr(Math.round(v*(cfg.commission??5)/100))])};
 function prefs(){
   const check=(n,label)=>`<label class="fld full"><span><input type="checkbox" name="${n}" ${cfg[n]==='true'?'checked':''}> ${label}</span></label>`;
-  $('prefs').innerHTML=check('maintenance','Maintenance mode (only admins can make changes)')+check('closeRegistration','Close new registrations')+check('pauseSales','Pause ticket sales')+field('commission','Platform commission %',cfg.commission||0,'number','min="0" max="100"')+field('announcement','Announcement on the home page',cfg.announcement||'')+'<div class="fld full"><button class="btn-black">Save settings</button></div>';
+  $('prefs').innerHTML=check('maintenance','Maintenance mode (only admins can make changes)')+check('closeRegistration','Close new registrations')+check('pauseSales','Pause ticket sales')+field('commission','Platform commission %',cfg.commission??5,'number','min="0" max="100"')+field('announcement','Announcement on the home page',cfg.announcement||'')+'<div class="fld full"><button class="btn-black">Save settings</button></div>';
 }
 $('prefs').onsubmit=async ev=>{ev.preventDefault();const f=ev.target,d=Object.fromEntries(new FormData(f));['maintenance','closeRegistration','pauseSales'].forEach(n=>d[n]=String(f.elements[n].checked));try{await api('/api/admin/settings','PUT',d);await load();alert('Settings saved')}catch(x){alert(x.message)}};
 function show(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p))}
@@ -723,7 +854,7 @@ document.addEventListener('click',async ev=>{
   if(act==='theirs'){$('q').value=users.find(u=>u.id==id).email;render();people();return show('events')}
   if(act==='new')return eventForm();
   if(act==='edit')return eventForm(events.find(e=>e.id==id));
-  if(act==='adduser')return openForm(field('name','Name','','text','required')+field('email','Email','','email','required')+field('password','Password','','password','required minlength="6"')+`<label class="fld">Role<select name="role">${(b.closest('.page')?.id==='attendees'?['USER','ORGANIZER']:['ORGANIZER','USER']).map(r=>'<option>'+r+'</option>').join('')}</select></label>`,async fd=>{
+  if(act==='adduser')return openForm(field('name','Name','','text','required')+field('email','Email','','email','required')+field('password','Password','','password','required minlength="6"')+`<label class="fld">Role<select name="role">${(b.closest('.page')?.id==='attendees'?['USER','ORGANIZER']:['ORGANIZER','USER']).map(r=>'<option>'+r+'</option>').join('')}</select></label>`+field('organizationName','Organization (organizers)')+field('phone','Phone (organizers)')+field('address','Address (organizers)')+field('registrationNo','Registration or ID no. (organizers)')+``,async fd=>{
     const data=Object.fromEntries(fd);await api('/api/auth/register','POST',data);
     const u=(await api('/api/admin/users')).find(u=>u.email===data.email.trim().toLowerCase());await api(`/api/admin/users/${u.id}/approve`,'PUT')});
   if(act==='edituser'){const u=users.find(u=>u.id==id);return openForm(field('name','Name',u.name,'text','required')+`<label class="fld">Role<select name="role">${['USER','ORGANIZER','SUPER_ADMIN'].map(r=>`<option ${r===u.role?'selected':''}>${r}</option>`).join('')}</select></label>`+field('password','New password (leave blank to keep)','','password'),fd=>api('/api/admin/users/'+id,'PUT',Object.fromEntries(fd)))}
@@ -731,9 +862,258 @@ document.addEventListener('click',async ev=>{
   if(act==='csv'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['Code,Buyer,Event,Tier,Price',...tickets.map(t=>[t.code,t.userEmail,t.eventTitle,t.tier,price(t)].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))].join('\n')],{type:'text/csv'}));a.download='orders.csv';return a.click()}
   if((act==='del'||act==='deluser'||act==='refund'||act==='delpost')&&!confirm('Delete permanently?'))return;
   const e=events.find(x=>x.id==id),t=tickets.find(x=>x.id==id);
-  const calls={delpost:['/api/feed/'+id,'DELETE'],refund:['/api/admin/tickets/'+id,'DELETE'],approve:[`/api/events/${id}/approve`,'PUT'],unapprove:[`/api/events/${id}/unapprove`,'PUT'],trend:[`/api/events/${id}/trending?trending=${!e?.trending}`,'PUT'],del:['/api/events/'+id,'DELETE'],checkin:[`/api/tickets/${id}/checkin?value=${!t?.checkedIn}`,'PUT'],ok:[`/api/admin/users/${id}/approve`,'PUT'],suspend:[`/api/admin/users/${id}/suspend`,'PUT'],deluser:['/api/admin/users/'+id,'DELETE']};
+  const calls={okpost:[`/api/feed/${id}/approve`,'PUT'],delpost:['/api/feed/'+id,'DELETE'],refund:['/api/admin/tickets/'+id,'DELETE'],approve:[`/api/events/${id}/approve`,'PUT'],unapprove:[`/api/events/${id}/unapprove`,'PUT'],trend:[`/api/events/${id}/trending?trending=${!e?.trending}`,'PUT'],del:['/api/events/'+id,'DELETE'],checkin:[`/api/tickets/${id}/checkin?value=${!t?.checkedIn}`,'PUT'],ok:[`/api/admin/users/${id}/approve`,'PUT'],suspend:[`/api/admin/users/${id}/suspend`,'PUT'],deluser:['/api/admin/users/'+id,'DELETE']};
   try{await api(...calls[act]);await load()}catch(x){alert(x.message)}
 });
 $('q').oninput=()=>{render();people()};show('overview');load().catch(x=>alert(x.message));
 </script><script src="js/charts.js"></script>
+<script src="js/hub.js"></script>
+<script src="js/ceylon.js"></script>
+<script id="ev-dash-contextual">
+(function() {
+  const map = {
+    overview:      { label: "✦ Create Event",    target: "create-event.html" },
+    events:        { label: "＋ New Event",       target: "create-event.html" },
+    attendees:     { label: "✓ Check-in Guest",   action: "focus-search" },
+    orders:        { label: "↓ Export Orders",    action: "print" },
+    marketing:     { label: "✎ Send Notice",      action: "focus-msg" },
+    feed:          { label: "✎ Send Notice",      action: "focus-msg" },
+    organizers:    { label: "✉ Message Team",     tab: "feed" },
+    users:         { label: "✉ Message Users",    tab: "feed" },
+    reports:       { label: "↓ Download Report",  action: "print" },
+    settings:      { label: "✓ Save Settings",    action: "save-tip" },
+    audit:         { label: "↻ Refresh Log",      action: "reload" }
+  };
+
+  const btn = document.getElementById("openCreateBtn") || document.querySelector(".topbar .btn-black, header .btn-black");
+  let activePage = "overview";
+
+  const applyCta = (p) => {
+    activePage = p || "overview";
+    if (!btn) return;
+    const cfg = map[activePage] || map.overview;
+    btn.textContent = cfg.label;
+  };
+
+  if (btn) {
+    btn.addEventListener("click", (e) => {
+      const cfg = map[activePage] || map.overview;
+      if (cfg.action === "focus-search") {
+        const inp = document.querySelector('input[type="search"], .search-pill input');
+        if (inp) { e.preventDefault(); e.stopImmediatePropagation(); inp.focus(); }
+      } else if (cfg.action === "focus-msg") {
+        const ta = document.querySelector('textarea[name="text"]');
+        if (ta) { e.preventDefault(); e.stopImmediatePropagation(); ta.scrollIntoView({behavior:"smooth",block:"center"}); ta.focus(); }
+      } else if (cfg.action === "print") {
+        e.preventDefault(); e.stopImmediatePropagation(); window.print();
+      } else if (cfg.action === "reload") {
+        e.preventDefault(); e.stopImmediatePropagation(); location.reload();
+      } else if (cfg.tab) {
+        const tb = document.querySelector(`[data-page="${cfg.tab}"]`);
+        if (tb) { e.preventDefault(); e.stopImmediatePropagation(); tb.click(); }
+      }
+    }, true);
+  }
+
+  // Watch sidebar tab clicks
+  document.querySelectorAll("[data-page]").forEach(el => {
+    el.addEventListener("click", () => applyCta(el.dataset.page));
+  });
+
+  // Add subtle live pill next to greeting + Quick Actions strip on Overview
+  const greet = document.querySelector(".greet h1");
+  if (greet && !greet.querySelector(".ev-live-badge")) {
+    greet.insertAdjacentHTML("beforeend", '<span class="ev-live-badge"><i class="ev-live-dot"></i>Admin Live</span>');
+  }
+  const kpiRow = document.querySelector(".kpi-row");
+  if (kpiRow && !document.querySelector(".ov-quick")) {
+    kpiRow.insertAdjacentHTML("beforebegin", '<div class="ov-quick"><button type="button" class="ov-qbtn" data-jump="events">Manage Events</button><button type="button" class="ov-qbtn" data-jump="feed">Send Notice</button><button type="button" class="ov-qbtn" data-jump="attendees">Check-in</button><button type="button" class="ov-qbtn" data-jump="reports">Reports</button></div>');
+    document.querySelectorAll(".ov-qbtn").forEach(b => b.addEventListener("click", () => {
+      const t = document.querySelector(`[data-page="${b.dataset.jump}"]`);
+      if (t) t.click();
+    }));
+  }
+
+  // Add clean empty-state message inside Bookings chart when empty
+  setTimeout(() => {
+    document.querySelectorAll(".card").forEach(c => {
+      if (/Bookings by month/i.test(c.textContent) && !c.querySelector(".ev-chart-empty")) {
+        const bars = c.querySelectorAll(".bar, rect, canvas");
+        const hasVisible = [...bars].some(el => (el.getBoundingClientRect().height || 0) > 6);
+        if (!hasVisible) {
+          c.insertAdjacentHTML("beforeend", '<div class="ev-chart-empty">No ticket bookings yet — your monthly trend bars appear automatically as passes sell.</div>');
+        }
+      }
+    });
+  }, 700);
+})();
+</script>
+<script id="ev-ov-charts-js">
+(async function() {
+  const colors = ["#1f7a45","#5cc425","#0d9488","#84cc16","#04483a"];
+  const isAdmin = true;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  const ov = document.getElementById("page-overview") || document.getElementById("overview") || document.querySelector(".page.active");
+  if (!ov || document.getElementById("evOvInsights")) return;
+
+  let events = [];
+  try {
+    const r = await fetch("/api/events");
+    if (r.ok) events = await r.json();
+  } catch (err) {}
+  let me = {};
+  try { const mr = await fetch("/api/auth/me"); if (mr.ok) me = await mr.json(); } catch (e) {}
+  const approved = events.filter(e => !e.status || e.status === "APPROVED");
+  const scoped = (!isAdmin && me.email) ? approved.filter(e => (e.organizerEmail || "").toLowerCase() === me.email.toLowerCase()) : approved;
+  const src = scoped.length ? scoped : (approved.length ? approved : events);
+
+  const catMap = {};
+  src.forEach(e => {
+    const c = (e.category || "General").trim();
+    catMap[c] = (catMap[c] || 0) + 1;
+  });
+  const cats = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+  const maxCat = Math.max(1, ...cats.map(x => x[1]));
+
+  const cityMap = {};
+  src.forEach(e => {
+    const raw = String(e.venue || e.location || e.city || "Sri Lanka");
+    const parts = raw.split(",");
+    const city = parts[parts.length - 1].trim() || "Colombo";
+    cityMap[city] = (cityMap[city] || 0) + 1;
+  });
+  const cities = Object.entries(cityMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const totalCities = Math.max(1, cities.reduce((s, x) => s + x[1], 0));
+
+  let offset = 0;
+  const R = 42, C = 2 * Math.PI * R;
+  const donutSegs = cities.map(([name, cnt], i) => {
+    const len = (cnt / totalCities) * C;
+    const seg = `<circle cx="56" cy="56" r="${R}" fill="none" stroke="${colors[i % colors.length]}" stroke-width="16" stroke-dasharray="${len.toFixed(1)} ${(C - len).toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" transform="rotate(-90 56 56)"/>`;
+    offset += len;
+    return seg;
+  }).join("");
+
+  const parsePrice = e => {
+    const direct = Number(e.price ?? e.ticketPrice ?? 0);
+    if (direct > 0) return direct;
+    const m = String(e.ticketInfo || "").match(/LKR\s*([\d,]+)/i);
+    return m ? Number(m[1].replace(/,/g, "")) : 1500;
+  };
+  const priced = src.slice(0, 6).map(e => ({
+    name: String(e.title || "Event").split(" ")[0],
+    price: parsePrice(e)
+  }));
+  const maxP = Math.max(1000, ...priced.map(p => p.price));
+
+  const wrapper = document.createElement("div");
+  wrapper.id = "evOvInsights";
+  wrapper.style.gridColumn = "1 / -1";
+  wrapper.style.width = "100%";
+  wrapper.innerHTML = `
+    <div class="ev-ov-grid">
+      <div class="ev-c-card">
+        <div class="ev-c-head">
+          <h3 class="ev-c-title">Events by Category</h3>
+          <span class="ev-c-pill">${src.length} live</span>
+        </div>
+        <div class="ev-hbar-list">
+          ${cats.map(([k, v], i) => `
+            <div class="ev-hbar-row">
+              <span class="ev-hbar-lbl">${esc(k)}</span>
+              <div class="ev-hbar-track"><div class="ev-hbar-fill" style="width:${Math.round(v / maxCat * 100)}%;background:${colors[i % colors.length]}"></div></div>
+              <span class="ev-hbar-val">${v}</span>
+            </div>
+          `).join("") || '<p style="color:#64748b;font-size:13px">Add events to see category breakdown.</p>'}
+        </div>
+      </div>
+
+      <div class="ev-c-card">
+        <div class="ev-c-head">
+          <h3 class="ev-c-title">Reach by City</h3>
+          <span class="ev-c-pill">${cities.length} cities</span>
+        </div>
+        <div class="ev-donut-wrap">
+          <svg width="112" height="112" viewBox="0 0 112 112">
+            <circle cx="56" cy="56" r="${R}" fill="none" stroke="#f1f5f9" stroke-width="16"/>
+            ${donutSegs}
+            <text x="56" y="61" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">${src.length}</text>
+          </svg>
+          <div class="ev-legend">
+            ${cities.map(([name, cnt], i) => `
+              <div class="ev-leg-item"><span class="ev-leg-dot" style="background:${colors[i % colors.length]}"></span><span>${esc(name)} · <b>${cnt}</b></span></div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ev-ov-grid">
+      <div class="ev-c-card">
+        <div class="ev-c-head">
+          <h3 class="ev-c-title">Ticket Price Comparison (LKR)</h3>
+          <span class="ev-c-pill">Starting tier</span>
+        </div>
+        <div class="ev-vbar-wrap">
+          ${priced.map(p => `
+            <div class="ev-vbar-col">
+              <span class="ev-vbar-amt">${(p.price / 1000).toFixed(1)}k</span>
+              <div class="ev-vbar-bar" style="height:${Math.max(12, Math.round(p.price / maxP * 105))}px"></div>
+              <span class="ev-vbar-name">${esc(p.name)}</span>
+            </div>
+          `).join("") || '<p style="color:#64748b;font-size:13px">No priced events yet.</p>'}
+        </div>
+      </div>
+
+      <form class="ev-msg-card" id="evOvMsgForm">
+        <div class="ev-c-head" style="margin-bottom:4px">
+          <h3 class="ev-c-title">Send Message / Notification</h3>
+          <span class="ev-c-pill">Admin Broadcast</span>
+        </div>
+        <select name="eventId" class="ev-msg-in" required>
+          ${isAdmin ? '<option value="0">All Eventra Users</option>' : ''}
+          ${src.map(e => `<option value="${e.id}">Ticket holders: ${esc(e.title)}</option>`).join("")}
+        </select>
+        <textarea name="text" class="ev-msg-ta" rows="3" maxlength="500" required placeholder="Announce lineup changes, gate times, or flash deals..."></textarea>
+        <div style="display:flex;align-items:center;gap:12px">
+          <button type="submit" class="ev-msg-btn">Send Notification →</button>
+          <span class="ev-msg-status" id="evOvMsgStatus"></span>
+        </div>
+      </form>
+    </div>
+  `;
+
+  const kpi = ov.querySelector(".kpi-row") || ov.querySelector(".bento-top") || document.querySelector(".kpi-row");
+  if (kpi && kpi.parentNode) {
+    kpi.insertAdjacentElement("afterend", wrapper);
+  } else {
+    ov.prepend(wrapper);
+  }
+
+  const form = document.getElementById("evOvMsgForm");
+  const status = document.getElementById("evOvMsgStatus");
+  if (form) {
+    form.addEventListener("submit", async ev => {
+      ev.preventDefault();
+      if (status) status.textContent = "Sending...";
+      try {
+        const payload = Object.fromEntries(new FormData(form));
+        const r = await fetch("/api/messages", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (r.ok) {
+          if (status) status.textContent = "✓ Notification sent!";
+          form.reset();
+        } else {
+          if (status) status.textContent = "Could not send (check login role).";
+        }
+      } catch (err) {
+        if (status) status.textContent = "Network error — try again.";
+      }
+    });
+  }
+})();
+</script>
 </body></html>

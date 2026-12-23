@@ -1,0 +1,14 @@
+/* Eventra motion & icon helpers — color tokens come from Arctic Cobalt (public), theme-blue (organizer), and theme-green (admin) */
+.cy-ico{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:inline-block}
+.cy-ico *{stroke-dasharray:80}
+button:hover .cy-ico *,a:hover .cy-ico *{animation:draw .8s ease}
+#cardGrid>*,#gfStream>*,.ev-card,.kpi-card,.ch .card{animation:rise .55s cubic-bezier(.2,.9,.25,1.1) backwards}
+:is(#cardGrid,#gfStream,.kpi-row,.ev-grid)>:nth-child(2n){animation-delay:.07s}
+:is(#cardGrid,#gfStream,.kpi-row,.ev-grid)>:nth-child(3n){animation-delay:.14s}
+.kpi-card:hover,.ev-card:hover{translate:0 -4px}
+body.cy-org .rail-btn.active{background:#0b4a80!important;color:#fff!important;box-shadow:none!important}
+body.cy-admin .rail-btn.active{background:#04483a!important;color:#fff!important;box-shadow:none!important}
+body.cy-auth .btn-primary-custom{background:linear-gradient(135deg,#3b82f6,#6366f1)!important;border:0!important;color:#fff!important}
+@keyframes rise{from{opacity:0;translate:0 22px;scale:.97}}
+@keyframes draw{from{stroke-dashoffset:80}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
