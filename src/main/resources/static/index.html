@@ -771,6 +771,289 @@
 <link rel="stylesheet" href="css/travel.css">
 <link rel="stylesheet" href="css/ceylon.css">
   <link rel="icon" type="image/png" href="img/eventra-logo.png">
+<style id="ev-mobile-responsive-fix">
+  /* Prevent horizontal overflow everywhere */
+  html, body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  /* Ensure mobile menu matches Arctic Cobalt theme */
+  .nav-mobile {
+    background: rgba(12, 20, 38, 0.96) !important;
+    backdrop-filter: blur(22px) !important;
+    -webkit-backdrop-filter: blur(22px) !important;
+    border: 1px solid rgba(96, 165, 250, 0.22) !important;
+    border-radius: 20px !important;
+    padding: 12px !important;
+    top: 76px !important;
+    left: 12px !important;
+    right: 12px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55) !important;
+  }
+  .nav-mobile a, .nav-mobile button.nm-act {
+    color: #f1f5f9 !important;
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .nav-mobile a:hover, .nav-mobile button.nm-act:hover {
+    background: rgba(59, 130, 246, 0.16) !important;
+    color: #93c5fd !important;
+  }
+  .nav-mobile .nm-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    margin: 6px 8px;
+  }
+
+  /* Prevent desktop navbar crowding between 961px - 1180px */
+  @media (max-width: 1180px) {
+    .nav-host { display: none !important; }
+    header.nav { gap: 10px !important; }
+  }
+
+  /* Clean tablet & mobile header + hero framing */
+  @media (max-width: 960px) {
+    header.nav {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      height: 58px !important;
+      width: calc(100% - 20px) !important;
+      top: 10px !important;
+      padding: 0 8px 0 12px !important;
+      gap: 8px !important;
+    }
+    header.nav .nav-left { flex-shrink: 0; min-width: 0; }
+    header.nav nav.links { display: none !important; }
+    header.nav .nav-right {
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+    header.nav .pill-label { display: none !important; }
+    header.nav .nav-pill {
+      padding: 0 8px !important;
+      height: 34px !important;
+      min-width: 0 !important;
+      gap: 4px !important;
+    }
+    header.nav .nav-burger {
+      display: inline-flex !important;
+      flex-shrink: 0 !important;
+      width: 36px !important;
+      height: 36px !important;
+    }
+
+    /* Hero section mobile framing & crisp background alignment */
+    section.hero#top {
+      min-height: 100svh !important;
+      height: auto !important;
+      padding: 86px 0 28px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-end !important;
+      gap: 18px !important;
+    }
+    .hero-bg {
+      position: absolute !important;
+      inset: 0 !important;
+      overflow: hidden !important;
+    }
+    .hero-plate {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      background-size: cover !important;
+      background-repeat: no-repeat !important;
+      background-position: 62% center !important;
+    }
+    #plateMirissa {
+      background-position: center center !important;
+    }
+    .hero-aurora {
+      background:
+        linear-gradient(
+          180deg,
+          rgba(7, 11, 20, 0.72) 0%,
+          rgba(7, 11, 20, 0.34) 36%,
+          rgba(7, 11, 20, 0.72) 68%,
+          rgba(7, 11, 20, 0.94) 100%
+        ) !important;
+    }
+    .hero-grid {
+      position: relative !important;
+      width: calc(100% - 28px) !important;
+      max-width: 100% !important;
+      margin: 0 auto !important;
+      padding: 0 !important;
+      grid-template-columns: 1fr !important;
+      gap: 16px !important;
+      align-items: start !important;
+    }
+    .hero-copy, .hero-title, .hero h1 {
+      max-width: 100% !important;
+      text-align: left !important;
+    }
+    .hero h1, .hero-title {
+      font-size: clamp(32px, 8.8vw, 50px) !important;
+      line-height: 1.06 !important;
+      letter-spacing: -0.025em !important;
+    }
+    .hero p.lead, .hero-sub {
+      font-size: 15px !important;
+      line-height: 1.5 !important;
+      max-width: 44ch !important;
+    }
+    .tod-widget {
+      position: static !important;
+      margin: 6px 0 0 !important;
+      align-items: flex-start !important;
+      max-width: 100% !important;
+    }
+    .tod-pills, .tod-row {
+      flex-wrap: wrap !important;
+      max-width: 100% !important;
+    }
+  }
+
+  /* Phones (<= 640px): zero navbar overlap even at 320-430px */
+  @media (max-width: 640px) {
+    header.nav .logo-mark { width: 24px !important; height: 24px !important; }
+    header.nav .logo-text { font-size: 15px !important; }
+    /* Move Saved / Tickets into the mobile menu so top bar never overlaps */
+    header.nav #openSavedBtn,
+    header.nav #openBookingsBtn {
+      display: none !important;
+    }
+    header.nav .nav-signin,
+    header.nav #navSignInBtn,
+    header.nav #hubAcctBtn {
+      height: 30px !important;
+      padding: 0 11px !important;
+      font-size: 12px !important;
+      max-width: 126px !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+
+    /* Search bar: clean full-width stack on phones */
+    .hero-search-wrap, .search-dock {
+      width: calc(100% - 24px) !important;
+      margin: 4px auto 0 !important;
+      position: relative !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      transform: none !important;
+    }
+    .search-bar {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      border-radius: 20px !important;
+      padding: 10px !important;
+      gap: 6px !important;
+    }
+    .search-bar .s-field, .search-bar .s-seg {
+      border-right: 0 !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+      padding: 10px 12px !important;
+    }
+    .search-bar .s-send {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      height: 44px !important;
+      border-radius: 14px !important;
+    }
+    #popCal, #popBudget, #popGuests {
+      position: fixed !important;
+      left: 12px !important;
+      right: 12px !important;
+      top: auto !important;
+      bottom: 16px !important;
+      width: auto !important;
+      max-width: calc(100vw - 24px) !important;
+      max-height: 75svh !important;
+      overflow-y: auto !important;
+      transform: none !important;
+      z-index: 200 !important;
+    }
+
+    /* Sections, grids, cards, stories, planner, live feed */
+    .wrap, .container {
+      width: calc(100% - 24px) !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    .bento-grid,
+    .feed-list,
+    .feed-grid,
+    .host-grid,
+    .ft-grid,
+    .est-out,
+    .dm-grid {
+      grid-template-columns: 1fr !important;
+      gap: 14px !important;
+    }
+    .ev-card.featured {
+      grid-column: span 1 !important;
+      min-height: 260px !important;
+    }
+    .cat-row, .feed-pills, .stories-row, #storiesRow {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      padding-bottom: 4px !important;
+      gap: 8px !important;
+    }
+    .cat-row::-webkit-scrollbar,
+    .feed-pills::-webkit-scrollbar,
+    #storiesRow::-webkit-scrollbar {
+      display: none;
+    }
+    .cat-row > *, .feed-pills > * {
+      flex-shrink: 0 !important;
+    }
+    .sec-head {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 10px !important;
+    }
+    .sec-head h2 {
+      font-size: clamp(24px, 7vw, 32px) !important;
+    }
+
+    /* Modals fit phones cleanly */
+    .modal-card, .dm-card, .sheet-card {
+      width: calc(100vw - 20px) !important;
+      max-height: 90svh !important;
+      overflow-y: auto !important;
+      border-radius: 20px !important;
+      padding: 18px !important;
+    }
+  }
+</style>
+<link rel="stylesheet" href="css/travel.css">
+<link rel="stylesheet" href="css/ceylon.css">
+  <link rel="icon" type="image/png" href="img/eventra-logo.png">
 </head>
 <body>
 
@@ -811,6 +1094,9 @@
   <a href="#feed" data-mobile-link>Live Feed</a>
   <a href="#host" data-mobile-link data-user-only>Plan Event</a>
   <a href="#feed" data-mobile-link>Post Update</a>
+  <div class="nm-divider"></div>
+  <button type="button" class="nm-act" onclick="document.getElementById('navMobilePanel').classList.remove('open');document.getElementById('openSavedBtn')?.click();">Saved Events</button>
+  <button type="button" class="nm-act" onclick="document.getElementById('navMobilePanel').classList.remove('open');document.getElementById('openBookingsBtn')?.click();">My Tickets</button>
 </div>
 
 <section class="hero" id="top">
