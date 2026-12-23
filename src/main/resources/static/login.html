@@ -4,10 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eventara — Log in</title>
-  <meta name="description" content="Log in to manage your tickets and events on Eventara.">
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎉</text></svg>">
+  <title>Eventra — Log in</title>
+  <meta name="description" content="Log in to manage your tickets and events on Eventra.">
+  <link rel="icon" type="image/png" href="img/eventra-logo.png"><text y=%22.9em%22 font-size=%2290%22>🎉</text></svg>">
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
   <style>
@@ -16,7 +15,7 @@
     }
 
     body.auth-body {
-      background-color: #0d1117;
+      background-color: #070b14;
       color: #fff;
       margin: 0;
       padding: 0;
@@ -33,12 +32,12 @@
 
     .auth-brand-panel {
       flex: 1;
-      background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+      background: linear-gradient(135deg, #0c1426 0%, #070b14 100%);
       padding: 60px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      border-right: 1px solid #30363d;
+      border-right: 1px solid rgba(96,165,250,0.22);
     }
 
     .auth-brand-content {
@@ -63,7 +62,7 @@
       align-items: center;
       justify-content: center;
       padding: 40px;
-      background-color: #0d1117;
+      background-color: #070b14;
     }
 
     .auth-form-wrap {
@@ -132,8 +131,8 @@
     .input-icon-wrap input {
       width: 100%;
       padding: 12px 12px 12px 42px;
-      background: #161b22;
-      border: 1px solid #30363d;
+      background: #0c1426;
+      border: 1px solid rgba(96,165,250,0.22);
       border-radius: 8px;
       color: white;
       font-size: 14px;
@@ -171,7 +170,7 @@
 
     .auth-divider {
       text-align: center;
-      border-bottom: 1px solid #30363d;
+      border-bottom: 1px solid rgba(96,165,250,0.22);
       line-height: 0.1em;
       margin: 24px 0;
       color: #8b949e;
@@ -179,7 +178,7 @@
     }
 
     .auth-divider span {
-      background: #0d1117;
+      background: #070b14;
       padding: 0 10px;
     }
 
@@ -192,8 +191,8 @@
     .btn-outline-custom {
       flex: 1;
       padding: 10px;
-      background: #161b22;
-      border: 1px solid #30363d;
+      background: #0c1426;
+      border: 1px solid rgba(96,165,250,0.22);
       color: white;
       border-radius: 8px;
       font-size: 13px;
@@ -202,7 +201,7 @@
     }
 
     .btn-outline-custom:hover {
-      background: #30363d;
+      background: rgba(96,165,250,0.22);
     }
 
     .auth-switch-text {
@@ -211,7 +210,16 @@
       font-size: 13px;
       color: #8b949e;
     }
-  </style>
+  
+    .btn-primary-custom, button[type="submit"], .auth-submit {
+      background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%) !important;
+      border: 0 !important; color: #fff !important;
+      box-shadow: 0 8px 22px rgba(59,130,246,0.32) !important;
+    }
+    a { color: #60a5fa; }
+    input:focus { border-color: #3b82f6 !important; box-shadow: 0 0 0 3px rgba(59,130,246,0.22) !important; }
+  
+</style>
     <script src="js/safe.js"></script>
   <link rel="stylesheet" href="css/eventara-theme.css">
 </head>
@@ -224,7 +232,7 @@
       <div class="auth-brand-content">
         <a href="index.html" class="logo"
           style="color:white; text-decoration:none; font-weight:bold; font-size:18px; margin-bottom: 24px; display: inline-flex; align-items:center; gap:8px;">
-          <span class="bars"><span></span><span></span><span></span><span></span></span>Eventara
+          <img src="img/eventra-logo.png" alt="Eventra logo" style="width:30px;height:30px;object-fit:contain;">Eventra
         </a>
         <h1>Where every event finds its crowd.</h1>
         <p>Join thousands discovering and hosting unforgettable experiences — from Aluth Kalawak to weekday meetups.</p>
@@ -276,8 +284,8 @@
         </div>
 
         <div class="social-auth-row">
-          <button type="button" class="btn-outline-custom">Google</button>
-          <button type="button" class="btn-outline-custom">Facebook</button>
+          <button type="button" class="btn-outline-custom" onclick="location.href='/api/oauth/google'">Google</button>
+          <button type="button" class="btn-outline-custom" onclick="location.href='/api/oauth/facebook'">Facebook</button>
         </div>
 
         <p class="auth-switch-text">
@@ -325,9 +333,9 @@
 
               // Smart routing based on role or fallback to home
               if (data.role === "SUPER_ADMIN") {
-                window.location.href = "admin-dashboard.html";
+                window.location.href = "index.html";
               } else if (data.role === "ORGANIZER") {
-                window.location.href = "dashboard.html";
+                window.location.href = "index.html";
               } else {
                 window.location.href = "index.html";
               }
@@ -346,6 +354,7 @@
       }
     });
   </script>
+<script>const m={setup:"This sign-in is not set up yet.",failed:"Sign-in failed. Please try again.",closed:"Registration is closed.",password:"Please log in with your email and password."}[new URLSearchParams(location.search).get("social")];if(m)alert(m)</script>
 </body>
 
 </html>
