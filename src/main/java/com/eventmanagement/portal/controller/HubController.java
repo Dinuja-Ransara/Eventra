@@ -37,7 +37,7 @@ public class HubController {
         Object role = session.getAttribute("role");
         if (role == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         Post p = new Post();
-        p.setStatus(role == Role.USER ? "PENDING" : "APPROVED");
+        p.setStatus("APPROVED");
         p.setAuthor(String.valueOf(session.getAttribute("name")));
         p.setAuthorEmail((String) session.getAttribute("email"));
         p.setCreatedAt(Instant.now().toString());
@@ -93,10 +93,12 @@ public class HubController {
     }
 
     private Post owned(Long id, HttpSession session) {
-        requireStaff(session);
+        Object role = session.getAttribute("role");
+        if (role == null) throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        String email = (String) session.getAttribute("email");
         Post p = posts.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
-        if (session.getAttribute("role") != Role.SUPER_ADMIN
-                && !String.valueOf(p.getAuthorEmail()).equals(session.getAttribute("email"))) {
+        if (role != Role.SUPER_ADMIN
+                && (email == null || !email.equalsIgnoreCase(String.valueOf(p.getAuthorEmail())))) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         }
         return p;

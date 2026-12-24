@@ -1,92 +1,152 @@
 /* =====================================================================
-   EVENTARA — Unified Sage / Obsidian / Electric Lime Glass Theme
-   Matches index.html ("Eventara — Your Event Match") across all pages
+   EVENTRA — Unified Arctic Cobalt Glass Theme
+   Matches index.html across auth, event, user & organizer sub-pages
    ===================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
-  --bg: #040405 !important;
-  --bg-soft: #08090a !important;
-  --sage: #606b63 !important;
-  --sage-deep: #556157 !important;
-  --surface: rgba(14, 17, 15, 0.84) !important;
-  --surface-2: rgba(28, 33, 30, 0.72) !important;
-  --surface-3: rgba(42, 48, 44, 0.65) !important;
-  --border: rgba(255, 255, 255, 0.16) !important;
+  --bg: #070b14 !important;
+  --bg-2: #0c1426 !important;
+  --bg-soft: #0c1426 !important;
+  --surface: rgba(14, 22, 41, 0.86) !important;
+  --surface-2: rgba(19, 32, 59, 0.78) !important;
+  --surface-3: rgba(30, 41, 59, 0.72) !important;
+  --border: rgba(96, 165, 250, 0.18) !important;
   --border-soft: rgba(255, 255, 255, 0.08) !important;
-  --text: #f5f7f5 !important;
-  --text-dim: rgba(245, 247, 245, 0.76) !important;
-  --text-faint: rgba(245, 247, 245, 0.56) !important;
+  --border-accent: rgba(59, 130, 246, 0.42) !important;
+  --text: #f8fafc !important;
+  --text-dim: rgba(226, 232, 240, 0.8) !important;
+  --text-faint: #94a3b8 !important;
+  --muted: #94a3b8 !important;
 
-  /* Signature Electric Lime & Sage Accents */
-  --violet: #d8ff2e !important;
-  --cyan: #d8ff2e !important;
-  --pink: #fb7185 !important;
-  --lime: #d8ff2e !important;
-  --amber: #d8ff2e !important;
-  --accent: #d8ff2e !important;
-  --accent-soft: rgba(216, 255, 46, 0.16) !important;
+  /* Signature Arctic Cobalt Blue & Indigo Accents */
+  --violet: #6366f1 !important;
+  --cyan: #60a5fa !important;
+  --pink: #3b82f6 !important;
+  --purple: #2563eb !important;
+  --indigo: #6366f1 !important;
+  --lime: #3b82f6 !important;
+  --amber: #60a5fa !important;
+  --accent: #3b82f6 !important;
+  --accent-soft: rgba(59, 130, 246, 0.18) !important;
 
-  --grad-primary: linear-gradient(135deg, #d8ff2e 0%, #b8e600 100%) !important;
-  --grad-cyan: linear-gradient(135deg, #d8ff2e 0%, #86efac 100%) !important;
-  --grad-lime: linear-gradient(135deg, #d8ff2e 0%, #a3e635 100%) !important;
-  --grad-amber: linear-gradient(135deg, #d8ff2e 0%, #b8e600 100%) !important;
+  --grad: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%) !important;
+  --grad-primary: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%) !important;
+  --grad-cyan: linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%) !important;
+  --grad-lime: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%) !important;
+  --grad-amber: linear-gradient(135deg, #60a5fa 0%, #6366f1 100%) !important;
 
-  --font-display: 'Inter', system-ui, -apple-system, sans-serif !important;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif !important;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
   --radius-sm: 12px !important;
   --radius-md: 18px !important;
-  --radius-lg: 24px !important;
+  --radius-lg: 22px !important;
 }
 
 html, body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  font-family: var(--font-body) !important;
   color: var(--text) !important;
   background:
-    radial-gradient(ellipse 60% 45% at 15% 0%, rgba(96, 107, 99, 0.28) 0%, transparent 65%),
-    radial-gradient(ellipse 50% 40% at 88% 8%, rgba(216, 255, 46, 0.08) 0%, transparent 60%),
-    #040405 !important;
+    radial-gradient(ellipse 65% 45% at 12% 0%, rgba(59, 130, 246, 0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 42% at 88% 8%, rgba(99, 102, 241, 0.16) 0%, transparent 60%),
+    #070b14 !important;
   background-attachment: fixed !important;
   -webkit-font-smoothing: antialiased;
 }
 
+h1, h2, h3, .brand, .logo-text {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.02em;
+}
+
 aside, .sidebar {
-  background: #08090a !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: #0c1426 !important;
+  border-right: 1px solid rgba(96, 165, 250, 0.16) !important;
+}
+
+header, .navbar, .topbar {
+  background: rgba(12, 20, 38, 0.85) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border-bottom: 1px solid rgba(96, 165, 250, 0.16) !important;
 }
 
 .nav-item.active, .sidebar a.active, .sidebar .active {
-  background: rgba(216, 255, 46, 0.14) !important;
-  color: #d8ff2e !important;
-  border-color: rgba(216, 255, 46, 0.35) !important;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(99, 102, 241, 0.2)) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.42) !important;
 }
 
 .card, .panel, .stat-card, .kpi-card, .glass-card, .modal-card, .table-wrap, .auth-card {
-  background: rgba(18, 21, 19, 0.82) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: rgba(14, 22, 41, 0.86) !important;
+  border: 1px solid rgba(96, 165, 250, 0.18) !important;
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   border-radius: 18px !important;
-  color: #f5f7f5 !important;
+  color: #f8fafc !important;
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.35) !important;
 }
 
 .btn-primary, button.primary, input[type="submit"], .btn-accent {
-  background: #d8ff2e !important;
-  color: #040405 !important;
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%) !important;
+  color: #ffffff !important;
   border: none !important;
   font-weight: 600 !important;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.32) !important;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease !important;
 }
 .btn-primary:hover, button.primary:hover, input[type="submit"]:hover, .btn-accent:hover {
-  background: #e4ff66 !important;
+  filter: brightness(1.08) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 10px 26px rgba(99, 102, 241, 0.42) !important;
+}
+
+.btn-secondary, .btn-outline, .btn-ghost {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(96, 165, 250, 0.28) !important;
+  color: #e2e8f0 !important;
+}
+.btn-secondary:hover, .btn-outline:hover, .btn-ghost:hover {
+  background: rgba(59, 130, 246, 0.16) !important;
+  border-color: rgba(96, 165, 250, 0.5) !important;
+  color: #ffffff !important;
 }
 
 input, select, textarea {
-  background: rgba(255, 255, 255, 0.06) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  color: #f5f7f5 !important;
+  background: rgba(15, 23, 42, 0.72) !important;
+  border: 1px solid rgba(148, 163, 184, 0.24) !important;
+  color: #f8fafc !important;
   border-radius: 12px !important;
 }
+select option {
+  background: #0e1629 !important;
+  color: #f8fafc !important;
+}
+input::placeholder, textarea::placeholder {
+  color: #64748b !important;
+}
 input:focus, select:focus, textarea:focus {
-  border-color: #d8ff2e !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22) !important;
   outline: none !important;
+}
+
+table th {
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.16) !important;
+}
+table td {
+  border-color: rgba(255, 255, 255, 0.07) !important;
+  color: #e2e8f0 !important;
+}
+
+a {
+  color: #60a5fa;
+}
+a:hover {
+  color: #93c5fd;
+}
+
+.badge, .chip, .tag {
+  border-radius: 999px !important;
 }

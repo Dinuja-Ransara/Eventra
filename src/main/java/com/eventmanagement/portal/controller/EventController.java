@@ -136,10 +136,21 @@ public class EventController {
         if (blank(from.getTitle()) || blank(from.getVenue()) || blank(from.getEventDate())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Title, venue and date are required");
         }
+        String rawDate = from.getEventDate().trim();
         try {
-            LocalDate.parse(from.getEventDate());
+            if (rawDate.contains(" to ")) {
+                String[] parts = rawDate.split("\\s+to\\s+", 2);
+                LocalDate start = LocalDate.parse(parts[0].trim());
+                LocalDate end = LocalDate.parse(parts[1].trim());
+                if (end.isBefore(start)) {
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "End date must be on or after start date");
+                }
+                rawDate = start + " to " + end;
+            } else {
+                rawDate = LocalDate.parse(rawDate).toString();
+            }
         } catch (DateTimeParseException e) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Date must be YYYY-MM-DD");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Date must be YYYY-MM-DD or YYYY-MM-DD to YYYY-MM-DD");
         }
         String image = from.getImagePath();
         if (image != null && !image.matches("[A-Za-z0-9 _.-]*")) {
@@ -150,7 +161,7 @@ public class EventController {
         to.setImagePath(image);
         to.setCategory(from.getCategory());
         to.setVenue(from.getVenue());
-        to.setEventDate(from.getEventDate());
+        to.setEventDate(rawDate);
         to.setTicketInfo(from.getTicketInfo());
         to.setOffer(from.getOffer());
     }

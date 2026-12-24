@@ -277,7 +277,7 @@
   }
   .f-sel option { background: #0e1629; color: #fff; }
   .bud-wrap { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--muted); font-weight: 600; margin-left: auto; }
-  .bud-wrap input[type=range] { width: 130px; accent-color: #d946ef; }
+  .bud-wrap input[type=range] { width: 130px; accent-color: #3b82f6; }
   .res-count { font-size: 12.5px; font-weight: 700; color: #bfdbfe; padding: 6px 12px; border-radius: 999px; background: rgba(96,165,250,0.14); }
 
   .bento-grid {
@@ -290,15 +290,18 @@
     transition: transform .3s var(--out), border-color .3s ease, box-shadow .3s ease;
   }
   .ev-card:hover { transform: translateY(-4px); border-color: var(--border-accent); box-shadow: 0 20px 44px rgba(0,0,0,0.45); }
-  .ev-card.featured { grid-column: span 2; min-height: 360px; }
-  .ev-media { position: relative; height: 210px; overflow: hidden; }
+  .upcoming .mood-row { position: relative; z-index: 4; margin-top: 12px; margin-bottom: 28px; }
+  .bento-grid { position: relative; z-index: 1; clear: both; margin-top: 4px; }
+  .ev-card.featured { grid-column: span 2; min-height: 380px; }
+  .ev-media { position: relative; height: 210px; overflow: hidden; background: #0c1426; }
   .ev-card.featured .ev-media { position: absolute; inset: 0; height: 100%; }
-  .ev-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s var(--out); }
-  .ev-card:hover .ev-media img { transform: scale(1.06); }
+  .ev-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .55s var(--out); }
+  .ev-card.featured .ev-media img { object-fit: cover; object-position: center 35%; filter: none; }
+  .ev-card:hover .ev-media img { transform: scale(1.05); }
   .ev-card.featured::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(7,11,20,0.12) 0%, rgba(7,11,20,0.28) 45%, rgba(7,11,20,0.95) 95%);
-    pointer-events: none;
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 52%;
+    background: linear-gradient(180deg, rgba(7,11,20,0) 0%, rgba(7,11,20,0.52) 55%, rgba(7,11,20,0.9) 100%);
+    pointer-events: none; z-index: 1;
   }
   .ev-top {
     position: absolute; top: 12px; left: 12px; right: 12px; z-index: 3;
@@ -320,9 +323,13 @@
   .ev-body {
     padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; gap: 6px; position: relative; z-index: 2;
   }
-  .ev-card.featured .ev-body { justify-content: flex-end; padding: 26px; }
+  .ev-card.featured .ev-body {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    justify-content: flex-end; padding: 22px 26px 24px;
+    background: none;
+  }
   .ev-tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; font-weight: 700; }
-  .cd-chip { padding: 3px 9px; border-radius: 999px; background: rgba(59,130,246,0.18); color: #f9a8d4; border: 1px solid rgba(59,130,246,0.3); }
+  .cd-chip { padding: 3px 9px; border-radius: 999px; background: rgba(59,130,246,0.18); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
   .dist-chip { padding: 3px 9px; border-radius: 999px; background: rgba(99,102,241,0.18); color: #c7d2fe; border: 1px solid rgba(99,102,241,0.3); }
   .ev-title { font-family: "Space Grotesk", sans-serif; font-size: 19px; font-weight: 700; line-height: 1.22; }
   .ev-card.featured .ev-title { font-size: clamp(24px, 2.8vw, 32px); }
@@ -387,7 +394,7 @@
   .story { display: flex; flex-direction: column; align-items: center; gap: 7px; background: transparent; border: 0; cursor: pointer; flex-shrink: 0; }
   .story-ring { padding: 3px; border-radius: 50%; background: var(--grad); transition: transform .22s var(--out); }
   .story:hover .story-ring { transform: scale(1.07); }
-  .story-ring img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid var(--bg); }
+  .story-ring img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid var(--bg); background: linear-gradient(135deg, #1d4ed8, #4f46e5); display: block; color: transparent; }
   .story-name { font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.8); max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .feed-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.75fr); gap: 24px; align-items: start; }
   .feed-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
@@ -415,7 +422,7 @@
     padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
     background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); cursor: pointer;
   }
-  .fc-btn.on { background: rgba(59,130,246,0.22); border-color: rgba(59,130,246,0.5); color: #fbcfe8; }
+  .fc-btn.on { background: rgba(59,130,246,0.22); border-color: rgba(59,130,246,0.5); color: #bfdbfe; }
 
   .composer {
     position: sticky; top: 90px;
@@ -767,6 +774,13 @@
     color: #dbeafe !important;
   }
 
+  /* Responsive safety for filter row + featured card */
+  @media (max-width: 720px) {
+    .ev-card.featured { grid-column: span 1 !important; min-height: 300px !important; }
+    .upcoming .mood-row { margin-bottom: 24px !important; }
+    .ev-card.featured .ev-body { padding: 18px !important; }
+  }
+  
 </style>
 <link rel="stylesheet" href="css/travel.css">
 <link rel="stylesheet" href="css/ceylon.css">
@@ -1300,7 +1314,7 @@
       </div>
       <form class="composer" id="feedForm">
         <h3>Post a Live Update</h3>
-        <p>Organizers & admins can publish directly to the island-wide feed.</p>
+        <p>Share updates, photos, and moments with the Eventra community.</p>
         <select class="comp-in" id="fTag">
           <option value="Announcement">Announcement</option>
           <option value="Lineup">Lineup</option>
@@ -1366,7 +1380,7 @@
         <button type="button" class="qty-b" id="dtMinus">−</button>
         <strong id="dtQty">1</strong>
         <button type="button" class="qty-b" id="dtPlus">+</button>
-        <strong id="dtTotal" style="margin-left:auto;color:#f5d0fe;"></strong>
+        <strong id="dtTotal" style="margin-left:auto;color:#93c5fd;"></strong>
       </div>
       <button type="button" class="comp-btn" id="dtBookBtn" style="margin-top:10px;">Book Instant QR Pass</button>
     </div>
@@ -1455,10 +1469,10 @@
       }
     }
     grid.innerHTML = visibleEvents.map((e, i) => `
-      <article class="ev-card ${i===0 && list.length>2 ? 'featured' : ''}" data-ev="${e.id}">
-        <div class="ev-media"><img src="${e.image}" alt="${esc(e.title)}"></div>
+      <article class="ev-card ${(e.trending || (i===0 && !list.some(x=>x.trending) && list.length>2)) ? 'featured' : ''}" data-ev="${e.id}">
+        <div class="ev-media"><img src="${e.image}" alt="${esc(e.title)}" onerror="this.onerror=null;this.src='aluth-kalawak-poster.jpg'"></div>
         <div class="ev-top">
-          <span class="cat-chip">${esc(e.category)}</span>
+          <span class="cat-chip">${e.trending ? '🔥 Trending · ' : ''}${esc(e.category)}</span>
           <button type="button" class="save-btn ${savedIds.has(String(e.id))?'saved':''}" data-save="${e.id}" aria-label="Save">${savedIds.has(String(e.id))?'♥':'♡'}</button>
         </div>
         <div class="ev-body">
@@ -1490,7 +1504,7 @@
   function renderFeed() {
     document.getElementById("storiesRow").innerHTML = EVENTS.slice(0, 8).map(e => `
       <button type="button" class="story" data-sev="${e.id}">
-        <span class="story-ring"><img src="${e.image}" alt="${esc(e.title)}"></span>
+        <span class="story-ring"><img src="${e.image}" alt="${esc(e.title)}" data-initials="${esc((e.title||'EV').slice(0,2).toUpperCase())}" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 80 80&quot;><defs><linearGradient id=&quot;g&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;><stop offset=&quot;0%&quot; stop-color=&quot;%232563eb&quot;/><stop offset=&quot;100%&quot; stop-color=&quot;%236366f1&quot;/></linearGradient></defs><rect width=&quot;80&quot; height=&quot;80&quot; fill=&quot;url(%23g)&quot;/><text x=&quot;50%&quot; y=&quot;54%&quot; dominant-baseline=&quot;middle&quot; text-anchor=&quot;middle&quot; fill=&quot;white&quot; font-family=&quot;sans-serif&quot; font-size=&quot;26&quot; font-weight=&quot;700&quot;>'+this.dataset.initials+'</text></svg>')"></span>
         <span class="story-name">${esc(e.title.split(" ")[0])}</span>
       </button>`).join("");
     document.querySelectorAll("[data-sev]").forEach(b => b.addEventListener("click", () => {
@@ -1516,7 +1530,7 @@
           <div><div class="fc-author">${esc(p.author)}</div><div class="fc-time">${esc(p.time)}</div></div>
           <span class="fc-tag">${esc(p.tag)}</span>
         </div>
-        <div class="fc-media"><img src="${p.image || EVENTS[idx % EVENTS.length]?.image || ''}" alt="${esc(p.author)}"></div>
+        <div class="fc-media"><img src="${p.image || EVENTS[idx % EVENTS.length]?.image || 'aluth-kalawak-poster.jpg'}" alt="${esc(p.author)}" onerror="this.onerror=null;this.src='aluth-kalawak-poster.jpg'"></div>
         <p class="fc-txt">${esc(p.text)}</p>
         <div class="fc-act">
           <button type="button" class="fc-btn ${p.liked?'on':''}" data-like="${p.id}">♥ ${p.likes || 0}</button>
@@ -1578,7 +1592,7 @@
     backdrop.classList.add("open"); savedDrawer.classList.add("open");
   });
   document.getElementById("openBookingsBtn").addEventListener("click", () => {
-    document.getElementById("ticketsBody").innerHTML = bookings.length ? bookings.map(b => `<div class="qr-stub"><div><div style="font-weight:700;font-size:14px">${esc(b.title)}</div><div style="font-size:12px;color:var(--muted)">${esc(b.tier)} × ${b.qty} · ${b.date}</div><div style="font-size:11.5px;color:#f5d0fe;font-weight:700;margin-top:4px">${esc(b.code)}</div></div><div class="qr-box"></div></div>`).join("") : `<p style="color:var(--muted);font-size:13.5px;">No passes yet. Pick an event to book your first QR pass.</p>`;
+    document.getElementById("ticketsBody").innerHTML = bookings.length ? bookings.map(b => `<div class="qr-stub"><div><div style="font-weight:700;font-size:14px">${esc(b.title)}</div><div style="font-size:12px;color:var(--muted)">${esc(b.tier)} × ${b.qty} · ${b.date}</div><div style="font-size:11.5px;color:#93c5fd;font-weight:700;margin-top:4px">${esc(b.code)}</div></div><div class="qr-box"></div></div>`).join("") : `<p style="color:var(--muted);font-size:13.5px;">No passes yet. Pick an event to book your first QR pass.</p>`;
     backdrop.classList.add("open"); ticketsDrawer.classList.add("open");
   });
 
@@ -1630,7 +1644,7 @@
     if (live) {
       const r = await fetch("/api/feed", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ text, tag }) });
       if (!r.ok) return showToast("Log in to share a post");
-      e.target.reset(); await loadLive(); return showToast("Sent! Visitor posts appear after admin approval");
+      e.target.reset(); await loadLive(); return showToast("Published to the live feed!");
     }
     feedPosts.unshift({ id:"u"+Date.now(), author:"Preview Host", initials:"PH", time:"Just now", tag, text, image:EVENTS[0].image, likes:1, liked:true });
     e.target.reset(); renderFeed(); showToast("Published preview update!");
@@ -1701,7 +1715,7 @@
       const city = (e.venue || "Colombo").split(",").pop().trim();
       const [lat, lng] = CITY_COORDS[city.toLowerCase()] || [6.9271, 79.8612];
       const tiers = String(e.ticketInfo || "General: LKR 0").split("|").map(p => ({ name: p.split(":")[0].trim(), price: Number((p.split(":").pop().match(/[\d,]+/) || ["0"])[0].replace(/,/g, "")) }));
-      EVENTS.push({ id:e.id, title:e.title, area:e.venue, city, category:(e.category||"music").toLowerCase(), image:e.imagePath?"sources/"+encodeURIComponent(e.imagePath):"aluth-kalawak-poster.jpg", date:e.eventDate, lat, lng, desc:e.description||"", tiers });
+      EVENTS.push({ id:e.id, title:e.title, area:e.venue, city, category:(e.category||"music").toLowerCase(), image:e.imagePath?"sources/"+encodeURIComponent(e.imagePath):"aluth-kalawak-poster.jpg", date:e.eventDate, lat, lng, desc:e.description||"", tiers, trending:!!e.trending });
     });
     feedPosts = posts.map(p => ({ id:"s"+p.id, author:p.author, initials:(p.author||"EV").slice(0,2).toUpperCase(), time:new Date(p.createdAt).toLocaleDateString(), tag:p.tag, text:p.text, likes:0 }));
     renderCards(); renderFeed();
