@@ -1,186 +1,190 @@
-# Eventra
+&lt;p align=&quot;center&quot;&gt;
+  &lt;img src=&quot;src/main/resources/static/img/eventra-logo.png&quot; alt=&quot;Eventra Logo&quot; width=&quot;110&quot; /&gt;
+&lt;/p&gt;
 
-> A modern, all-in-one platform for discovering, creating, and managing events — from intimate meetups to large-scale music festivals and conferences.
+&lt;h1 align=&quot;center&quot;&gt;Eventra&lt;/h1&gt;
 
----
+&lt;p align=&quot;center&quot;&gt;
+  &lt;strong&gt;Sri Lanka&#39;s modern event discovery, live community feed, and QR ticketing platform.&lt;/strong&gt;
+&lt;/p&gt;
 
-## 1. Vision
+&lt;p align=&quot;center&quot;&gt;
+  &lt;a href=&quot;https://eventra-s2y0.onrender.com&quot;&gt;
+    &lt;img src=&quot;https://img.shields.io/badge/Live%20Demo-eventra--s2y0.onrender.com-3b82f6?style=for-the-badge&amp;logo=render&amp;logoColor=white&quot; alt=&quot;Live Demo&quot; /&gt;
+  &lt;/a&gt;
+  &lt;img src=&quot;https://img.shields.io/badge/Java-17-ED8B00?style=for-the-badge&amp;logo=openjdk&amp;logoColor=white&quot; alt=&quot;Java 17&quot; /&gt;
+  &lt;img src=&quot;https://img.shields.io/badge/Spring%20Boot-3.4.5-6DB33F?style=for-the-badge&amp;logo=springboot&amp;logoColor=white&quot; alt=&quot;Spring Boot 3.4.5&quot; /&gt;
+  &lt;img src=&quot;https://img.shields.io/badge/PostgreSQL-Neon-4169E1?style=for-the-badge&amp;logo=postgresql&amp;logoColor=white&quot; alt=&quot;PostgreSQL&quot; /&gt;
+  &lt;img src=&quot;https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&amp;logo=docker&amp;logoColor=white&quot; alt=&quot;Docker&quot; /&gt;
+&lt;/p&gt;
 
-Most event platforms feel like glorified ticket forms. Eventara aims to feel **alive** — visually rich, fast, social, and smart. The goal is a product that organizers *love to use* and attendees *love to browse*, powered by real-time interactivity, AI assistance, and a UI that doesn't feel like a template. Built to serve every kind of event — from big music nights (Aluth Kalawak, Nada Gama, Yogeshawari-style shows) to weddings, conferences, and community meetups.
-
----
-
-## 2. Core Feature Set
-
-### 2.1 For Attendees
-- 🔍 **Smart Discovery Feed** — personalized "For You" feed based on location, past interests, and social graph (friends attending)
-- 🗺️ **Interactive Map View** — browse events on a live map with clustering, filters (date, category, price, distance)
-- 🎟️ **Seamless Ticketing** — multi-tier tickets, group bookings, waitlists, dynamic QR/NFC check-in
-- 💬 **Social Layer** — comment threads, "who's going" avatars, event chat rooms, invite-a-friend
-- 📅 **Smart Calendar Sync** — one-click add to Google/Apple/Outlook calendar with auto reminders
-- 🔔 **Real-time Notifications** — price drops, lineup changes, last-minute updates, "starting soon" pings
-- ⭐ **Post-event Reviews & Photo Wall** — crowd-sourced photos/videos, ratings feed into recommendations
-- ♿ **Accessibility Filters** — wheelchair access, sign language, sensory-friendly tags
-
-### 2.2 For Organizers
-- 🛠️ **No-code Event Builder** — drag-and-drop landing page builder with live preview
-- 💳 **Integrated Payments & Payouts** — Stripe Connect, multi-currency, coupon/promo engine
-- 📊 **Live Analytics Dashboard** — real-time ticket sales, funnel drop-off, traffic sources, heatmaps
-- 👥 **Team & Role Management** — invite co-organizers, volunteers, check-in staff with scoped permissions
-- 📣 **Built-in Marketing Tools** — email campaigns, auto social-media graphics, referral tracking links
-- 🧾 **Custom Registration Forms** — conditional logic, file uploads, waivers/e-signatures
-- 🎫 **Check-in App** — offline-capable mobile scanner with duplicate/fraud detection
-- 🤝 **Sponsor & Vendor Portal** — booth management, sponsor logo placement, lead capture for exhibitors
-
-### 2.3 Platform-wide / Differentiating Features
-- 🤖 **AI Event Assistant** — chatbot that helps attendees find events ("find me a jazz night this weekend under $30") and helps organizers write descriptions, pick pricing, and forecast attendance
-- 🧠 **Smart Recommendations Engine** — collaborative filtering + content-based hybrid model
-- 🌐 **Hybrid & Virtual Events** — livestream integration (or embed), virtual expo booths, breakout rooms
-- 🪙 **NFT/Digital Collectible Tickets (optional module)** — proof-of-attendance collectibles
-- 🌗 **Dark/Light Adaptive Theme** with per-event dynamic color theming (extracts palette from event cover image)
-- 🗣️ **Multi-language & Localization** — auto-translate event listings
-- 📈 **Organizer Reputation & Verified Badge System**
-- 🧩 **Public API & Widget Embeds** — organizers can embed a "Buy Tickets" widget on their own site
+&lt;p align=&quot;center&quot;&gt;
+  &lt;img src=&quot;https://img.shields.io/badge/Auth-Google%20OAuth-EA4335?style=flat-square&amp;logo=google&amp;logoColor=white&quot; alt=&quot;Google OAuth&quot; /&gt;
+  &lt;img src=&quot;https://img.shields.io/badge/Auth-Facebook%20OAuth-1877F2?style=flat-square&amp;logo=facebook&amp;logoColor=white&quot; alt=&quot;Facebook OAuth&quot; /&gt;
+  &lt;img src=&quot;https://img.shields.io/badge/Frontend-HTML5%20%7C%20CSS3%20%7C%20JS-6366f1?style=flat-square&amp;logo=javascript&amp;logoColor=white&quot; alt=&quot;Frontend&quot; /&gt;
+  &lt;img src=&quot;https://img.shields.io/badge/Build-Maven-C71A36?style=flat-square&amp;logo=apachemaven&amp;logoColor=white&quot; alt=&quot;Maven&quot; /&gt;
+  &lt;img src=&quot;https://img.shields.io/badge/Local%20DB-H2-0f172a?style=flat-square&quot; alt=&quot;H2&quot; /&gt;
+&lt;/p&gt;
 
 ---
 
-## 3. Modern UI/UX Direction (Not Boring 🚀)
+## Overview
 
-The site should avoid generic "SaaS card grid" clichés. Direction:
+Finding concerts, cultural festivals, pop-culture conventions, food nights, and coastal sessions in Sri Lanka often means digging across scattered social pages and group chats. **Eventra** brings event discovery, real-time community updates, QR pass booking, and organizer/admin management into a single platform.
 
-- **Bento-grid dynamic homepage** — asymmetric cards of varying sizes instead of uniform grids
-- **Motion-first design** — scroll-triggered animations, smooth page transitions (Framer Motion / GSAP), micro-interactions on hover/tap
-- **Bold typography** — oversized display fonts for hero sections, mixed with clean sans-serif body text
-- **Glassmorphism + soft neumorphism accents** used sparingly for cards/modals
-- **Dynamic gradients per event category** (music = neon purple/pink, tech = electric blue, food = warm amber, etc.)
-- **Custom cursor & scroll-based parallax** on landing/discovery pages
-- **Skeleton loaders & optimistic UI** — no blank white screens ever
-- **Command palette (⌘K)** for power users/organizers to jump anywhere instantly
-- **Dark mode as a first-class citizen**, not an afterthought
-- **Micro-copy with personality** — friendly, human tone instead of corporate-speak
-- **3D/interactive hero elements** (e.g., Three.js/Spline confetti, floating ticket stubs) for the landing page
+- **Public & User Experience** styled in the **Arctic Cobalt** dark glass theme (`#070b14` / `#0e1629` / `#3b82f6` / `#6366f1`).
+- **Organizer Dashboard** styled in a clean **Blue** workspace (`theme-blue.css`).
+- **Super Admin Dashboard** styled in a clean **Green** workspace (`theme-green.css`).
 
 ---
 
-## 4. Suggested Tech Stack
+## Key Features
+
+### For Attendees
+- **Event Discovery & Filtering**: Browse events across Colombo, Kandy, Galle, Mirissa, Nuwara Eliya, and more by city, category, date, or LKR budget.
+- **Featured & Trending Spotlight**: Highlighted trending cards with clear poster previews and bottom-anchored details.
+- **Instant QR Pass Booking**: Choose ticket tiers, quantity, and view booked QR passes from your profile.
+- **Community Live Feed**: Any signed-in user (`USER`, `ORGANIZER`, or `SUPER_ADMIN`) can publish live updates immediately, filter posts, and edit or delete their own posts.
+- **Social Sign-In**: One-click attendee login with **Google** and **Facebook** OAuth 2.0.
+- **Wishlist & Directions**: Save favorite events and open Google Maps directions directly from event details.
+
+### For Organizers
+- **Scoped Dashboard**: Organizers view and manage **only their own events**, charts, tickets, and check-ins.
+- **Flexible Event Creation**:
+  - Separate **Location / Venue** and **City** fields
+  - Single dates or **Date Ranges** (`YYYY-MM-DD to YYYY-MM-DD`)
+  - Preset or **manually typed categories**
+  - Dynamic **multiple ticket tiers & prices** (e.g., `General: LKR 2500 | VIP: LKR 6000`)
+  - Poster image upload with automatic enhancement
+- **Event-by-Event Analytics Modal**: Click any event card to inspect status, trending badge, tickets sold, estimated revenue (LKR), and per-tier breakdown.
+- **Attendee Check-In**: Mark ticket holders checked in/out in real time.
+
+### For Super Admins
+- **Event Approval & Trending Controls**: Approve, unpublish, edit, delete, or feature events as trending.
+- **User & Feed Moderation**: Manage accounts, review platform-wide ticket sales, announcements, audit logs, and analytics modals across every event.
+
+---
+
+## Tech Stack
 
 | Layer | Technology |
-|---|---|
-| Frontend | Next.js (React) + TypeScript, Tailwind CSS, Framer Motion |
-| UI Components | shadcn/ui + custom design system |
-| Backend | Node.js (NestJS) or Django REST Framework |
-| Database | PostgreSQL (core data) + Redis (caching/sessions) |
-| Search | Meilisearch or Elasticsearch (event discovery) |
-| Real-time | WebSockets / Socket.io (chat, live notifications) |
-| Payments | Stripe Connect |
-| Media Storage | AWS S3 / Cloudflare R2 + Cloudflare Images for optimization |
-| Maps | Mapbox GL JS |
-| AI Layer | Claude API (event assistant, content generation, recommendations) |
-| Auth | Auth.js / Clerk (OAuth + email + magic link) |
-| Infra | Docker, CI/CD via GitHub Actions, hosted on Vercel/AWS |
-| Analytics | PostHog or Mixpanel |
-| Mobile (later) | React Native / Expo (shared design tokens with web) |
+| :--- | :--- |
+| **Backend** | Java 17, Spring Boot 3.4.5, Spring Data JPA, Spring Security (BCrypt) |
+| **Database** | PostgreSQL (Neon cloud) & H2 file database (local fallback) |
+| **Authentication** | Server-side `HttpSession` + Google & Facebook OAuth 2.0 |
+| **Frontend** | HTML5, CSS3, Vanilla JavaScript, Chart.js |
+| **Deployment** | Docker (multi-stage Maven build + Eclipse Temurin 17 JRE) on Render |
 
 ---
 
-## 5. System Architecture (High-Level)
+## Project Structure
 
+```text
+Eventra/
+├── Dockerfile
+├── pom.xml
+└── src/main/
+    ├── java/com/eventmanagement/portal/
+    │   ├── config/         # DataSeeder, Thumbnails, WebConfig, PlatformGuard
+    │   ├── controller/     # Auth, OAuth, Event, Ticket, Hub, Admin, Message
+    │   ├── model/          # User, Event, Ticket, Post, Role, Setting, AuditLog
+    │   └── repository/     # Spring Data JPA repositories
+    └── resources/
+        ├── application.properties
+        └── static/
+            ├── index.html
+            ├── login.html / register.html
+            ├── event.html / event-details.html
+            ├── user-profile.html / user-tickets.html / user-saved.html
+            ├── dashboard.html / create-event.html / organizer-*.html
+            ├── admin-dashboard.html
+            ├── css/        # eventara-theme.css (Arctic Cobalt), theme-blue.css, theme-green.css
+            ├── js/         # hub.js, ceylon.js, charts.js, safe.js, data.js
+            ├── img/        # eventra-logo.png
+            └── sources/    # Bundled event posters
 ```
-┌─────────────┐      ┌──────────────┐      ┌────────────────┐
-│   Web App   │◄────►│   API Layer  │◄────►│   PostgreSQL    │
-│ (Next.js)   │      │  (REST/GQL)  │      │   + Redis Cache │
-└─────────────┘      └──────┬───────┘      └────────────────┘
-                             │
-        ┌────────────────────┼────────────────────┐
-        ▼                    ▼                     ▼
- ┌─────────────┐     ┌──────────────┐     ┌────────────────┐
- │  Payments   │     │  Search/AI   │     │  Notifications │
- │  (Stripe)   │     │  (Meilisearch│     │  (Email/Push/  │
- │             │     │   + Claude)  │     │   WebSocket)   │
- └─────────────┘     └──────────────┘     └────────────────┘
+
+---
+
+## Running Locally
+
+### Prerequisites
+- **Java 17**
+- **Maven 3.9+** (or use the included `./mvnw` wrapper)
+
+### Start the App
+```bash
+git clone https://github.com/Dinuja-Ransara/Eventra.git
+cd Eventra
+./mvnw spring-boot:run
 ```
 
----
+On Windows PowerShell:
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
-## 6. Database Entities (Core)
-
-- **User** (attendee, organizer, admin roles)
-- **Event** (title, description, media, location, category, tags, status)
-- **TicketType** (price, quantity, tier, sale window)
-- **Order / Ticket** (QR code, check-in status, owner)
-- **Venue**
-- **Organization / Team**
-- **Review / Comment**
-- **Notification**
-- **Promo Code**
+Open **`http://localhost:8080`** in your browser. By default, local mode uses a persistent **H2 file database** at `./data/eventradb` — no external database setup needed.
 
 ---
 
-## 7. Development Roadmap
+## Environment Variables (Cloud & OAuth)
 
-### Phase 1 — MVP (4–6 weeks)
-- [ ] Auth & user profiles
-- [ ] Event creation (basic form)
-- [ ] Event discovery feed + search/filter
-- [ ] Ticketing + Stripe checkout
-- [ ] Basic organizer dashboard
-- [ ] QR check-in
+| Variable | Description | Default / Example |
+| :--- | :--- | :--- |
+| `PORT` | Server HTTP port | `8080` |
+| `SPRING_DATASOURCE_URL` | JDBC URL for PostgreSQL | `jdbc:postgresql://<host>/neondb?sslmode=require` |
+| `SPRING_DATASOURCE_DRIVER_CLASS_NAME` | JDBC driver class | `org.postgresql.Driver` |
+| `SPRING_DATASOURCE_USERNAME` | Database username | — |
+| `SPRING_DATASOURCE_PASSWORD` | Database password | — |
+| `APP_BASE_URL` | Public app URL *(no trailing slash)* | `http://localhost:8080` |
+| `GOOGLE_CLIENT_ID` | Google OAuth 2.0 Client ID | — |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth 2.0 Client Secret | — |
+| `FACEBOOK_CLIENT_ID` | Meta / Facebook App ID | — |
+| `FACEBOOK_CLIENT_SECRET` | Meta / Facebook App Secret | — |
 
-### Phase 2 — Engagement (4 weeks)
-- [ ] Social features (comments, "who's going")
-- [ ] Notifications (email + push)
-- [ ] Calendar sync
-- [ ] Reviews & photo wall
-- [ ] Map view
-
-### Phase 3 — Growth & Intelligence (4–6 weeks)
-- [ ] AI Event Assistant
-- [ ] Recommendation engine
-- [ ] Marketing tools (campaigns, referral links)
-- [ ] Analytics dashboard v2
-- [ ] Multi-language support
-
-### Phase 4 — Scale & Polish
-- [ ] Hybrid/virtual event support
-- [ ] Public API + embeddable widgets
-- [ ] Mobile app (React Native)
-- [ ] Sponsor/vendor portal
-- [ ] Performance & accessibility audit (WCAG 2.1 AA)
+### OAuth Callback URLs
+- **Google**: `<APP_BASE_URL>/api/oauth/google/callback`
+- **Facebook**: `<APP_BASE_URL>/api/oauth/facebook/callback`
 
 ---
 
-## 8. Monetization Ideas
-- Ticketing service fee (% + flat fee per ticket)
-- Organizer subscription tiers (Free / Pro / Enterprise) unlocking advanced analytics, branding removal, priority support
-- Featured/promoted event listings
-- Sponsor placement fees
-- API access tiers for enterprise integrations
-
----
-
-## 9. Success Metrics
-- Time-to-publish an event (organizer efficiency)
-- Ticket conversion rate on event pages
-- DAU/MAU on discovery feed
-- Check-in speed & error rate
-- Organizer retention (repeat events created)
-
----
-
-## 10. Getting Started (to fill in once repo is scaffolded)
+## Docker Deployment
 
 ```bash
-git clone https://github.com/<your-username>/eventara.git
-cd eventara
-pnpm install
-pnpm dev
-```
+docker build -t eventra:latest .
 
-Environment variables, contribution guidelines, and folder structure to be documented as the project scaffolds.
+docker run -d \
+  --name eventra \
+  --restart unless-stopped \
+  -p 8080:8080 \
+  -e PORT=8080 \
+  -e APP_BASE_URL="https://your-domain.com" \
+  -e SPRING_DATASOURCE_URL="jdbc:postgresql://<host>/neondb?sslmode=require" \
+  -e SPRING_DATASOURCE_DRIVER_CLASS_NAME="org.postgresql.Driver" \
+  -e SPRING_DATASOURCE_USERNAME="<db_user>" \
+  -e SPRING_DATASOURCE_PASSWORD="<db_password>" \
+  -v $(pwd)/uploads:/app/uploads \
+  eventra:latest
+```
 
 ---
 
-## 11. License
-MIT (or your preferred license)
- 
- 
+## Demo Accounts
+
+Seeded automatically on first startup via `DataSeeder.java`:
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Attendee (`USER`)** | `user@eventara.com` | `user123` |
+| **Organizer (`ORGANIZER`)** | `org@eventara.com` | `org123` |
+
+*(Admin credentials and additional sample accounts can be reviewed or changed inside `DataSeeder.java` before production use.)*
+
+---
+
+## Author
+
+**Dinuja Ransara**
+- Live Demo: [eventra-s2y0.onrender.com](https://eventra-s2y0.onrender.com)
+- GitHub: [@Dinuja-Ransara](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FDinuja-Ransara)
